@@ -14,6 +14,8 @@ interface ProgressContextValue {
   progress: ProgressState;
   update: (updater: (previous: ProgressState) => ProgressState) => void;
   reset: () => void;
+  /** 用一段已校验的备份替换当前进度；返回是否真的写入 localStorage。 */
+  restore: (next: ProgressState) => boolean;
   storageOk: boolean;
 }
 
@@ -41,9 +43,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setStorageOk(true);
   }, []);
 
+  const restore = useCallback((next: ProgressState) => {
+    const ok = saveProgress(next);
+    setStorageOk(ok);
+    setProgress(next);
+    return ok;
+  }, []);
+
   const value = useMemo(
-    () => ({ progress, update, reset, storageOk }),
-    [progress, update, reset, storageOk],
+    () => ({ progress, update, reset, restore, storageOk }),
+    [progress, update, reset, restore, storageOk],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

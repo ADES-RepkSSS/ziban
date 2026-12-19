@@ -58,6 +58,8 @@
 - 默认不发网络请求（默认例外：只读 GitHub 公共版本信息，可关）；云端 TTS 默认关且必须用户填 Key 才发；不引入广告、账号、统计；
 - 用户内容按纯文本渲染，不使用 `dangerouslySetInnerHTML`；
 - 学习记录只存 `localStorage`；清除入口在设置页；
+- 学习记录复制文本仅作为用户主动复制的纯文本：校验和只用于发现抄漏/改动（不是签名/身份认证），
+  不包含 API Key；导入前必须检查格式与版本，校验失败不得覆盖当前进度；
 - Electron 版：`contextIsolation: true`、`nodeIntegration: false`、`sandbox: true`，
   能力通过白名单 IPC 暴露；生产用自定义协议 `app://ziban/` 加载 `dist`，不用 `file://`；
 - 桌面取词只截光标周围小区域，OCR 后立即删图；小窗 `setContentProtection(true)`；

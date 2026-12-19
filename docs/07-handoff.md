@@ -15,12 +15,12 @@
 | 仓库 | <https://github.com/ADES-RepkSSS/ziban> |
 | 演示站 | <https://ades-repksss.github.io/ziban/>（已验证 HTTP 200） |
 | 分支 | `main`，`origin` 已配置 |
-| 最近提交（交接前） | `0a7be24 feat: enable web cloud TTS with local browser key`；`d8cd9c0 feat: add optional cloud text-to-speech with user API key` |
-| 本次变更 | 2026-10-27 工作区：桌面 0.2 光标取词 + 云端 TTS；字卡扩到 550 张（50 基线 + 500 扩量）+ 552 SVG + 字库分页；语料 293 条；docs/13 个人开发者边界；67 tests |
+| 最近提交（交接前） | `9fef805 docs: fix card frequency handoff links`；学习进度迁移见本次提交 |
+| 本次变更 | 2026-12-19 工作区：新增学习进度复制文本（Web/桌面通用；docs/15）；字卡 550 张 + 552 SVG + 字库分页；云端 TTS；语料 293 条 |
 | 本地路径 | `D:\haness_agent\help_old` |
 | 包管理 | pnpm 11.21.0（`packageManager` 已锁定） |
 | Node | 本机 24；CI 用 22；`engines` 要求 >=20 |
-| 测试 | 67 个 Vitest 测试（新增 21 个屏幕取词纯函数测试 + 4 个语料加载/管线测试 + 3 个云端 TTS 端点测试） |
+| 测试 | 74 个 Vitest 测试（新增 21 个屏幕取词纯函数测试 + 4 个语料加载/管线测试 + 3 个云端 TTS 端点测试 + 7 个学习进度备份测试） |
 | 构建 | `pnpm check` 全绿；Web 生产构建约 320 KB JS / 64 KB CSS |
 | 桌面版 | `apps/desktop`（Electron 40 + esbuild + PowerShell WinRT / macOS Vision） |
 | 版本检查 | 启动 3 秒后只读 GitHub 公共版本信息；可在“设置 → 版本”关闭；只提示链接，不自动更新 |

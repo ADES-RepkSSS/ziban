@@ -7,6 +7,7 @@ import { Icon } from '../../components/Icon';
 import { PageHeader } from '../../components/PageHeader';
 import { CAPABILITIES, type CapabilityState } from '../../capabilities';
 import { CloudSpeechSettingsSection } from '../speech/CloudSpeechSettingsSection';
+import { ProgressTransferSection } from './ProgressTransferSection';
 import { ScreenSettingsSection } from '../screen/ScreenSettingsSection';
 import { UpdateSettingsSection } from '../update/UpdateSettingsSection';
 
@@ -320,14 +321,16 @@ export function SettingsPage() {
           </div>
           <div className="settings-row">
             <div>
-              <strong>只存在这台电脑里</strong>
-              <p>不上传、不联网。清除以后，学过的字会从头开始。</p>
+              <strong>平时只存在这台设备里</strong>
+              <p>不上传、不联网。换设备时可以用下面的进度文本带走；清除以后，学过的字会从头开始。</p>
             </div>
             <BigButton variant="danger" icon="trash" onClick={() => setConfirming(true)}>
               清除记录
             </BigButton>
           </div>
         </section>
+
+        <ProgressTransferSection />
 
         <section className="settings-group" aria-labelledby="caps-title">
           <div className="settings-group__head">
@@ -359,7 +362,7 @@ export function SettingsPage() {
             拼音只作内部数据，不用于教学。
           </p>
           <p className="about__draft">
-            内容状态：draft。50 张卡片是原型内容，还没有经过正式审校，请勿直接对外发布。
+            内容状态：draft。550 张卡片是实验内容，没有经过人工审校，请勿直接称为正式内容。
           </p>
         </section>
       </main>

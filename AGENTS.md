@@ -15,6 +15,7 @@
 7. [docs/12-cloud-tts.md](docs/12-cloud-tts.md)：可选云端 TTS（文字转语音）的 API Key、接口、隐私与验收。
 8. [docs/13-maintainer-policy.md](docs/13-maintainer-policy.md)：个人开发者内容边界；人工审校/老人测试不再是发布前置条件。
 9. [docs/14-card-char-frequency.md](docs/14-card-char-frequency.md)：词卡单字频率统计（生词 AI 选题辅助）。
+10. [docs/15-progress-transfer.md](docs/15-progress-transfer.md)：学习进度复制文本（备份/跨设备恢复；Web/桌面通用）。
 
 ## 1. 项目一句话
 
@@ -30,7 +31,8 @@
 - 分支：`main`；远程：`origin` 已配置；Git Credential Manager 已能 push
 - 550 张卡 / 8 场景 / 552 张手绘 SVG（50 张基线 + 500 张扩量）
 - 2026-11-01 做过单字频率重排：删 28 张重复/低价值卡、换 3 张、补 28 张，**总数仍 550**；最高频字 17→10，1 次字 282→265。记录见 [work/char-audit/REBALANCE_REPORT.md](work/char-audit/REBALANCE_REPORT.md)。
-- 67 个单元测试；`pnpm check` 全绿（含语料硬 lint）
+- 74 个单元测试；`pnpm check` 全绿（含语料硬 lint）
+- 学习进度可导出为一整段 `ZIBAN-PROGRESS-1` 复制文本，粘贴后在另一台设备恢复；Web/桌面通用，不改 Electron 接口；见 [docs/15](docs/15-progress-transfer.md)
 - 实验语料库第一批 293 条（7 个文件，全部 `source=auto-*`，**机器审校草稿，未人工审校**）；见 [corpus/RELEASE.md](corpus/RELEASE.md)
 - 可选**云端文本转语音**：设置里填 OpenAI 兼容 `/audio/speech` 或阿里云百炼 Qwen-TTS 的 API Key；默认关，打开后文字才发到用户选的服务，音频不落盘；见 [docs/12](docs/12-cloud-tts.md)
 - 桌面版 `apps/desktop`：Electron 40 + esbuild；Windows WinRT OCR 实测；macOS `screencapture` + Vision 待真机
@@ -45,7 +47,7 @@
 ```bash
 cd D:\haness_agent\help_old
 pnpm dev                 # http://127.0.0.1:4173
-pnpm check               # 内容门禁 + 语料 lint + tsc + 67 tests + build + GitHub 文件检查
+pnpm check               # 内容门禁 + 语料 lint + tsc + 74 tests + build + GitHub 文件检查
 pnpm content:validate
 pnpm cards:chars         # 词卡目标词单字频率（默认 550 张，按次数降序）
 pnpm corpus:validate path/to/corpus.json  # 外部语料库格式检查
@@ -111,7 +113,7 @@ content/                 level1.yaml、level2.yaml（500 张扩量）、552 SVG�
 scripts/                 content build/validate、card-char-frequency、screenshot、corpus lint/review/build/metrics
 corpus/                  实验语料（release/ 运行时 JSON、workbench/ 审计、chars/ 用字表）
 tools/                   图片生成、GitHub 素材、检查脚本
-docs/                    00–14 设计/交接文档（08 = 屏幕取词，09 = 部署与使用，10 = 语料库格式，11 = 第一批语料复盘，12 = 云端 TTS，13 = 个人开发者内容边界，14 = 词卡单字频率）
+docs/                    00–15 设计/交接文档（08 = 屏幕取词，09 = 部署与使用，10 = 语料库格式，11 = 第一批语料复盘，12 = 云端 TTS，13 = 个人开发者内容边界，14 = 词卡单字频率，15 = 学习进度迁移）
 .github/                 CI、Pages、Dependabot、issue/PR 模板
 ```
 
@@ -123,6 +125,7 @@ docs/                    00–14 设计/交接文档（08 = 屏幕取词，09 = 
 - **内容生成**：`content/cards/level*.yaml` → `scripts/build-content.mjs` → `apps/web/src/content/cards.generated.json`。不要手改生成 JSON；`imageUrl`/`order` 是构建注入字段。
 - **路由**：`apps/web/src/app/router.ts` 用 hash，不用 BrowserRouter；为了 GitHub Pages 子路径与 Electron 自定义协议。
 - **进度**：只写 `localStorage` key `ziban.progress.v1`；旧数据由 `normalizeProgress()` 兜底。
+- **进度迁移**：`packages/core/src/progressBackup.ts` 的 `ZIBAN-PROGRESS-1.<校验>.<base64url>` 是网页/桌面共用的纯文本备份；不依赖 Electron API，校验失败不得覆盖，恢复前必须显示摘要并确认。
 - **能力层**：平台判断只能在 `apps/web/src/capabilities/`；UI 不直接碰系统 API。桌面版同理，平台判断只在 `apps/desktop/electron/capabilities/`。
 - **屏幕取词**：不做全屏录制/框选。`hover.ts` 光标停稳 380ms 才截自适应小区域（工作区宽约 26%，260–420 DIP）；OCR 后立即删图；小窗 `setContentProtection`；不要把轮询间隔改到 100ms 以下。
 - **屏幕权限**：macOS 只需要“屏幕录制”（不需要辅助功能）；必须在用户点击的同一调用栈里触发；拒绝后只能引导去系统设置，不能静默重试刷屏。

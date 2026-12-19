@@ -6,6 +6,10 @@
 
 ### Added
 
+- **学习进度复制文本（备份/跨设备迁移）**：设置 → 学习记录 → 把学习记录带走；把全部进度编成一行
+  `ZIBAN-PROGRESS-1.<校验>.<base64url>`，可复制到微信/备忘录/邮件，在另一台设备的设置页粘贴、检查摘要后恢复。
+  不依赖文件、账号或 Electron 接口；Web 与桌面版通用。只包含学习记录，不包含 API Key。
+  新增 7 条 core 测试、[docs/15](docs/15-progress-transfer.md)；Web 与 Electron 端到端验证通过。
 - **词卡单字频率工具**：新增 `pnpm cards:chars` 与 [docs/14](docs/14-card-char-frequency.md)，统计 `content/cards` 550 张卡目标词的汉字出现次数，按次数降序输出 text/tsv/csv/json/markdown；支持 YAML/JSON、批次 `.out.json`、目录去重和字段选择，供生词 AI 选题时避免同一字反复出现。示例报告写入 `work/char-stats/`。
 - **可选云端文本转语音（TTS）**：设置里可选 OpenAI 兼容 `/audio/speech` 或阿里云百炼 Qwen-TTS，填网址、模型、音色和 API Key；
   默认关闭，打开后字卡/例句/屏幕讲解的朗读改走云端；桌面版密钥只在主进程加密保存，网页版密钥存当前浏览器 localStorage（需服务支持 CORS）；音频不落盘。

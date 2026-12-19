@@ -86,6 +86,7 @@
 | 不指责 | 没有“错误/失败/你错了”；朗读失败只说“这次没念出来，再点一下” |
 | 大按钮 | 主要操作 ≥ 88×88，字号大，对比度高，键盘 focus 可见 |
 | 本地优先 | 学习记录只在 `localStorage`；无账号、无广告、无内购、无埋点 |
+| 学习记录迁移 | 把全部进度编码成一整段可复制文本，粘贴到另一台设备即可恢复；Web/桌面通用，不依赖文件或 Electron 接口。见 [docs/15](docs/15-progress-transfer.md) |
 
 ### 附加功能（文本路径可用，原生能力待接）
 
@@ -115,7 +116,7 @@ pnpm dev
 验证：
 
 ```bash
-pnpm check      # 内容门禁 + strict 类型 + 67 个测试 + 生产构建
+pnpm check      # 内容门禁 + strict 类型 + 74 个测试 + 生产构建
 pnpm screenshot # 可选：用本机 Edge/Chrome 跑关键路径并生成截图
 ```
 
@@ -257,6 +258,7 @@ pnpm corpus:install
 | [docs/12-cloud-tts.md](docs/12-cloud-tts.md) | **云端文本转语音：API Key、接口、隐私与验收** |
 | [docs/13-maintainer-policy.md](docs/13-maintainer-policy.md) | **个人开发者内容边界：人工审校/老人测试不再是发布前置** |
 | [docs/14-card-char-frequency.md](docs/14-card-char-frequency.md) | **词卡单字频率统计：生词 AI 选题时避免同一字反复出现** |
+| [docs/15-progress-transfer.md](docs/15-progress-transfer.md) | **学习进度迁移文本：复制一段文字，在另一台设备恢复全部进度** |
 | [docs/releases/v0.2.1.md](docs/releases/v0.2.1.md) | **v0.2.1 完整版：Windows 绿色版、演示标注、验证** |
 | [docs/releases/v0.2.0.md](docs/releases/v0.2.0.md) | **v0.2.0 发布说明：能力、验证、限制** |
 | [AGENTS.md](AGENTS.md) | 给下一位 AI/维护者的操作速查与硬约束 |

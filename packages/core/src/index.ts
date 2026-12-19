@@ -4,3 +4,4 @@ export * from './text.js';
 export * from './plainLanguage.js';
 export * from './screen.js';
 export * from './desktop.js';
+export * from './progressBackup.js';

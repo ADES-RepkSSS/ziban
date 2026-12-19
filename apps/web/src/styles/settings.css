@@ -348,3 +348,84 @@
 .about__draft {
   color: var(--accent);
 }
+
+.progress-transfer__block {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+}
+
+.progress-transfer__block:first-of-type {
+  margin-top: 8px;
+}
+
+.settings-subtitle {
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.progress-transfer__hint {
+  margin: 4px 0 10px;
+  color: var(--ink-soft);
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.progress-transfer__code {
+  display: block;
+  width: 100%;
+  min-height: 112px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  color: var(--ink-soft);
+  background: var(--surface-soft);
+  border: 3px solid var(--line);
+  border-radius: 14px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  resize: vertical;
+}
+
+.progress-transfer__code:focus {
+  border-color: var(--primary);
+}
+
+.progress-transfer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.progress-transfer__size {
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.progress-transfer__preview {
+  margin-top: 14px;
+  padding: 16px;
+  background: var(--primary-softer);
+  border: 3px solid var(--primary);
+  border-radius: 16px;
+}
+
+.progress-transfer__preview > strong {
+  display: block;
+  font-size: 24px;
+}
+
+.progress-transfer__preview > p {
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.progress-transfer__preview .progress-transfer__actions {
+  margin-top: 14px;
+}
