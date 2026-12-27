@@ -1,0 +1,2640 @@
+{
+  "version": 1,
+  "generatedBy": "scripts/build-stroke-data.mjs",
+  "cards": 550,
+  "count": 526,
+  "dataPackage": "hanzi-writer-data@2.0.1",
+  "license": "Arphic Public License (data); MIT (hanzi-writer)",
+  "items": [
+    {
+      "char": "上",
+      "file": "4e0a.json",
+      "strokes": 3
+    },
+    {
+      "char": "下",
+      "file": "4e0b.json",
+      "strokes": 3
+    },
+    {
+      "char": "不",
+      "file": "4e0d.json",
+      "strokes": 4
+    },
+    {
+      "char": "业",
+      "file": "4e1a.json",
+      "strokes": 5
+    },
+    {
+      "char": "丝",
+      "file": "4e1d.json",
+      "strokes": 5
+    },
+    {
+      "char": "个",
+      "file": "4e2a.json",
+      "strokes": 3
+    },
+    {
+      "char": "中",
+      "file": "4e2d.json",
+      "strokes": 4
+    },
+    {
+      "char": "临",
+      "file": "4e34.json",
+      "strokes": 9
+    },
+    {
+      "char": "主",
+      "file": "4e3b.json",
+      "strokes": 5
+    },
+    {
+      "char": "举",
+      "file": "4e3e.json",
+      "strokes": 9
+    },
+    {
+      "char": "乘",
+      "file": "4e58.json",
+      "strokes": 10
+    },
+    {
+      "char": "书",
+      "file": "4e66.json",
+      "strokes": 4
+    },
+    {
+      "char": "买",
+      "file": "4e70.json",
+      "strokes": 6
+    },
+    {
+      "char": "云",
+      "file": "4e91.json",
+      "strokes": 4
+    },
+    {
+      "char": "交",
+      "file": "4ea4.json",
+      "strokes": 6
+    },
+    {
+      "char": "产",
+      "file": "4ea7.json",
+      "strokes": 6
+    },
+    {
+      "char": "享",
+      "file": "4eab.json",
+      "strokes": 8
+    },
+    {
+      "char": "人",
+      "file": "4eba.json",
+      "strokes": 2
+    },
+    {
+      "char": "付",
+      "file": "4ed8.json",
+      "strokes": 5
+    },
+    {
+      "char": "代",
+      "file": "4ee3.json",
+      "strokes": 5
+    },
+    {
+      "char": "件",
+      "file": "4ef6.json",
+      "strokes": 6
+    },
+    {
+      "char": "价",
+      "file": "4ef7.json",
+      "strokes": 6
+    },
+    {
+      "char": "份",
+      "file": "4efd.json",
+      "strokes": 6
+    },
+    {
+      "char": "休",
+      "file": "4f11.json",
+      "strokes": 6
+    },
+    {
+      "char": "众",
+      "file": "4f17.json",
+      "strokes": 6
+    },
+    {
+      "char": "优",
+      "file": "4f18.json",
+      "strokes": 6
+    },
+    {
+      "char": "会",
+      "file": "4f1a.json",
+      "strokes": 6
+    },
+    {
+      "char": "传",
+      "file": "4f20.json",
+      "strokes": 6
+    },
+    {
+      "char": "伤",
+      "file": "4f24.json",
+      "strokes": 6
+    },
+    {
+      "char": "位",
+      "file": "4f4d.json",
+      "strokes": 7
+    },
+    {
+      "char": "低",
+      "file": "4f4e.json",
+      "strokes": 7
+    },
+    {
+      "char": "住",
+      "file": "4f4f.json",
+      "strokes": 7
+    },
+    {
+      "char": "体",
+      "file": "4f53.json",
+      "strokes": 7
+    },
+    {
+      "char": "余",
+      "file": "4f59.json",
+      "strokes": 7
+    },
+    {
+      "char": "作",
+      "file": "4f5c.json",
+      "strokes": 7
+    },
+    {
+      "char": "便",
+      "file": "4fbf.json",
+      "strokes": 9
+    },
+    {
+      "char": "保",
+      "file": "4fdd.json",
+      "strokes": 9
+    },
+    {
+      "char": "信",
+      "file": "4fe1.json",
+      "strokes": 9
+    },
+    {
+      "char": "修",
+      "file": "4fee.json",
+      "strokes": 9
+    },
+    {
+      "char": "候",
+      "file": "5019.json",
+      "strokes": 10
+    },
+    {
+      "char": "值",
+      "file": "503c.json",
+      "strokes": 10
+    },
+    {
+      "char": "假",
+      "file": "5047.json",
+      "strokes": 11
+    },
+    {
+      "char": "做",
+      "file": "505a.json",
+      "strokes": 11
+    },
+    {
+      "char": "停",
+      "file": "505c.json",
+      "strokes": 11
+    },
+    {
+      "char": "健",
+      "file": "5065.json",
+      "strokes": 10
+    },
+    {
+      "char": "储",
+      "file": "50a8.json",
+      "strokes": 12
+    },
+    {
+      "char": "像",
+      "file": "50cf.json",
+      "strokes": 13
+    },
+    {
+      "char": "充",
+      "file": "5145.json",
+      "strokes": 6
+    },
+    {
+      "char": "克",
+      "file": "514b.json",
+      "strokes": 7
+    },
+    {
+      "char": "免",
+      "file": "514d.json",
+      "strokes": 7
+    },
+    {
+      "char": "入",
+      "file": "5165.json",
+      "strokes": 2
+    },
+    {
+      "char": "公",
+      "file": "516c.json",
+      "strokes": 4
+    },
+    {
+      "char": "关",
+      "file": "5173.json",
+      "strokes": 6
+    },
+    {
+      "char": "养",
+      "file": "517b.json",
+      "strokes": 9
+    },
+    {
+      "char": "兼",
+      "file": "517c.json",
+      "strokes": 10
+    },
+    {
+      "char": "内",
+      "file": "5185.json",
+      "strokes": 4
+    },
+    {
+      "char": "册",
+      "file": "518c.json",
+      "strokes": 5
+    },
+    {
+      "char": "冒",
+      "file": "5192.json",
+      "strokes": 9
+    },
+    {
+      "char": "写",
+      "file": "5199.json",
+      "strokes": 5
+    },
+    {
+      "char": "冰",
+      "file": "51b0.json",
+      "strokes": 6
+    },
+    {
+      "char": "冻",
+      "file": "51bb.json",
+      "strokes": 7
+    },
+    {
+      "char": "减",
+      "file": "51cf.json",
+      "strokes": 11
+    },
+    {
+      "char": "凭",
+      "file": "51ed.json",
+      "strokes": 8
+    },
+    {
+      "char": "出",
+      "file": "51fa.json",
+      "strokes": 5
+    },
+    {
+      "char": "刀",
+      "file": "5200.json",
+      "strokes": 2
+    },
+    {
+      "char": "分",
+      "file": "5206.json",
+      "strokes": 4
+    },
+    {
+      "char": "切",
+      "file": "5207.json",
+      "strokes": 4
+    },
+    {
+      "char": "利",
+      "file": "5229.json",
+      "strokes": 7
+    },
+    {
+      "char": "别",
+      "file": "522b.json",
+      "strokes": 7
+    },
+    {
+      "char": "到",
+      "file": "5230.json",
+      "strokes": 8
+    },
+    {
+      "char": "制",
+      "file": "5236.json",
+      "strokes": 8
+    },
+    {
+      "char": "刷",
+      "file": "5237.json",
+      "strokes": 8
+    },
+    {
+      "char": "券",
+      "file": "5238.json",
+      "strokes": 8
+    },
+    {
+      "char": "刻",
+      "file": "523b.json",
+      "strokes": 8
+    },
+    {
+      "char": "削",
+      "file": "524a.json",
+      "strokes": 9
+    },
+    {
+      "char": "副",
+      "file": "526f.json",
+      "strokes": 11
+    },
+    {
+      "char": "办",
+      "file": "529e.json",
+      "strokes": 4
+    },
+    {
+      "char": "加",
+      "file": "52a0.json",
+      "strokes": 5
+    },
+    {
+      "char": "务",
+      "file": "52a1.json",
+      "strokes": 5
+    },
+    {
+      "char": "动",
+      "file": "52a8.json",
+      "strokes": 6
+    },
+    {
+      "char": "助",
+      "file": "52a9.json",
+      "strokes": 7
+    },
+    {
+      "char": "包",
+      "file": "5305.json",
+      "strokes": 5
+    },
+    {
+      "char": "化",
+      "file": "5316.json",
+      "strokes": 4
+    },
+    {
+      "char": "医",
+      "file": "533b.json",
+      "strokes": 7
+    },
+    {
+      "char": "十",
+      "file": "5341.json",
+      "strokes": 2
+    },
+    {
+      "char": "单",
+      "file": "5355.json",
+      "strokes": 8
+    },
+    {
+      "char": "卖",
+      "file": "5356.json",
+      "strokes": 8
+    },
+    {
+      "char": "南",
+      "file": "5357.json",
+      "strokes": 9
+    },
+    {
+      "char": "卡",
+      "file": "5361.json",
+      "strokes": 5
+    },
+    {
+      "char": "卧",
+      "file": "5367.json",
+      "strokes": 8
+    },
+    {
+      "char": "印",
+      "file": "5370.json",
+      "strokes": 5
+    },
+    {
+      "char": "厅",
+      "file": "5385.json",
+      "strokes": 4
+    },
+    {
+      "char": "历",
+      "file": "5386.json",
+      "strokes": 4
+    },
+    {
+      "char": "压",
+      "file": "538b.json",
+      "strokes": 6
+    },
+    {
+      "char": "原",
+      "file": "539f.json",
+      "strokes": 10
+    },
+    {
+      "char": "厨",
+      "file": "53a8.json",
+      "strokes": 12
+    },
+    {
+      "char": "发",
+      "file": "53d1.json",
+      "strokes": 5
+    },
+    {
+      "char": "取",
+      "file": "53d6.json",
+      "strokes": 8
+    },
+    {
+      "char": "受",
+      "file": "53d7.json",
+      "strokes": 8
+    },
+    {
+      "char": "口",
+      "file": "53e3.json",
+      "strokes": 3
+    },
+    {
+      "char": "叫",
+      "file": "53eb.json",
+      "strokes": 5
+    },
+    {
+      "char": "台",
+      "file": "53f0.json",
+      "strokes": 5
+    },
+    {
+      "char": "号",
+      "file": "53f7.json",
+      "strokes": 5
+    },
+    {
+      "char": "司",
+      "file": "53f8.json",
+      "strokes": 5
+    },
+    {
+      "char": "吃",
+      "file": "5403.json",
+      "strokes": 6
+    },
+    {
+      "char": "同",
+      "file": "540c.json",
+      "strokes": 6
+    },
+    {
+      "char": "名",
+      "file": "540d.json",
+      "strokes": 6
+    },
+    {
+      "char": "后",
+      "file": "540e.json",
+      "strokes": 6
+    },
+    {
+      "char": "向",
+      "file": "5411.json",
+      "strokes": 6
+    },
+    {
+      "char": "吸",
+      "file": "5438.json",
+      "strokes": 6
+    },
+    {
+      "char": "告",
+      "file": "544a.json",
+      "strokes": 7
+    },
+    {
+      "char": "员",
+      "file": "5458.json",
+      "strokes": 7
+    },
+    {
+      "char": "和",
+      "file": "548c.json",
+      "strokes": 8
+    },
+    {
+      "char": "品",
+      "file": "54c1.json",
+      "strokes": 9
+    },
+    {
+      "char": "售",
+      "file": "552e.json",
+      "strokes": 11
+    },
+    {
+      "char": "商",
+      "file": "5546.json",
+      "strokes": 11
+    },
+    {
+      "char": "器",
+      "file": "5668.json",
+      "strokes": 16
+    },
+    {
+      "char": "回",
+      "file": "56de.json",
+      "strokes": 6
+    },
+    {
+      "char": "图",
+      "file": "56fe.json",
+      "strokes": 8
+    },
+    {
+      "char": "地",
+      "file": "5730.json",
+      "strokes": 6
+    },
+    {
+      "char": "场",
+      "file": "573a.json",
+      "strokes": 6
+    },
+    {
+      "char": "块",
+      "file": "5757.json",
+      "strokes": 7
+    },
+    {
+      "char": "型",
+      "file": "578b.json",
+      "strokes": 9
+    },
+    {
+      "char": "塑",
+      "file": "5851.json",
+      "strokes": 13
+    },
+    {
+      "char": "填",
+      "file": "586b.json",
+      "strokes": 13
+    },
+    {
+      "char": "境",
+      "file": "5883.json",
+      "strokes": 14
+    },
+    {
+      "char": "士",
+      "file": "58eb.json",
+      "strokes": 3
+    },
+    {
+      "char": "声",
+      "file": "58f0.json",
+      "strokes": 7
+    },
+    {
+      "char": "处",
+      "file": "5904.json",
+      "strokes": 5
+    },
+    {
+      "char": "备",
+      "file": "5907.json",
+      "strokes": 8
+    },
+    {
+      "char": "复",
+      "file": "590d.json",
+      "strokes": 9
+    },
+    {
+      "char": "外",
+      "file": "5916.json",
+      "strokes": 5
+    },
+    {
+      "char": "多",
+      "file": "591a.json",
+      "strokes": 6
+    },
+    {
+      "char": "大",
+      "file": "5927.json",
+      "strokes": 3
+    },
+    {
+      "char": "天",
+      "file": "5929.json",
+      "strokes": 4
+    },
+    {
+      "char": "夫",
+      "file": "592b.json",
+      "strokes": 4
+    },
+    {
+      "char": "失",
+      "file": "5931.json",
+      "strokes": 5
+    },
+    {
+      "char": "头",
+      "file": "5934.json",
+      "strokes": 5
+    },
+    {
+      "char": "奖",
+      "file": "5956.json",
+      "strokes": 9
+    },
+    {
+      "char": "套",
+      "file": "5957.json",
+      "strokes": 10
+    },
+    {
+      "char": "委",
+      "file": "59d4.json",
+      "strokes": 8
+    },
+    {
+      "char": "威",
+      "file": "5a01.json",
+      "strokes": 9
+    },
+    {
+      "char": "婚",
+      "file": "5a5a.json",
+      "strokes": 11
+    },
+    {
+      "char": "子",
+      "file": "5b50.json",
+      "strokes": 3
+    },
+    {
+      "char": "字",
+      "file": "5b57.json",
+      "strokes": 6
+    },
+    {
+      "char": "存",
+      "file": "5b58.json",
+      "strokes": 6
+    },
+    {
+      "char": "安",
+      "file": "5b89.json",
+      "strokes": 6
+    },
+    {
+      "char": "定",
+      "file": "5b9a.json",
+      "strokes": 8
+    },
+    {
+      "char": "实",
+      "file": "5b9e.json",
+      "strokes": 8
+    },
+    {
+      "char": "审",
+      "file": "5ba1.json",
+      "strokes": 8
+    },
+    {
+      "char": "客",
+      "file": "5ba2.json",
+      "strokes": 9
+    },
+    {
+      "char": "室",
+      "file": "5ba4.json",
+      "strokes": 9
+    },
+    {
+      "char": "密",
+      "file": "5bc6.json",
+      "strokes": 11
+    },
+    {
+      "char": "察",
+      "file": "5bdf.json",
+      "strokes": 14
+    },
+    {
+      "char": "寸",
+      "file": "5bf8.json",
+      "strokes": 3
+    },
+    {
+      "char": "导",
+      "file": "5bfc.json",
+      "strokes": 6
+    },
+    {
+      "char": "小",
+      "file": "5c0f.json",
+      "strokes": 3
+    },
+    {
+      "char": "少",
+      "file": "5c11.json",
+      "strokes": 4
+    },
+    {
+      "char": "就",
+      "file": "5c31.json",
+      "strokes": 12
+    },
+    {
+      "char": "尺",
+      "file": "5c3a.json",
+      "strokes": 4
+    },
+    {
+      "char": "局",
+      "file": "5c40.json",
+      "strokes": 7
+    },
+    {
+      "char": "居",
+      "file": "5c45.json",
+      "strokes": 8
+    },
+    {
+      "char": "工",
+      "file": "5de5.json",
+      "strokes": 3
+    },
+    {
+      "char": "巴",
+      "file": "5df4.json",
+      "strokes": 4
+    },
+    {
+      "char": "币",
+      "file": "5e01.json",
+      "strokes": 4
+    },
+    {
+      "char": "市",
+      "file": "5e02.json",
+      "strokes": 5
+    },
+    {
+      "char": "布",
+      "file": "5e03.json",
+      "strokes": 5
+    },
+    {
+      "char": "平",
+      "file": "5e73.json",
+      "strokes": 5
+    },
+    {
+      "char": "年",
+      "file": "5e74.json",
+      "strokes": 6
+    },
+    {
+      "char": "广",
+      "file": "5e7f.json",
+      "strokes": 3
+    },
+    {
+      "char": "床",
+      "file": "5e8a.json",
+      "strokes": 7
+    },
+    {
+      "char": "序",
+      "file": "5e8f.json",
+      "strokes": 7
+    },
+    {
+      "char": "库",
+      "file": "5e93.json",
+      "strokes": 7
+    },
+    {
+      "char": "底",
+      "file": "5e95.json",
+      "strokes": 8
+    },
+    {
+      "char": "店",
+      "file": "5e97.json",
+      "strokes": 8
+    },
+    {
+      "char": "度",
+      "file": "5ea6.json",
+      "strokes": 9
+    },
+    {
+      "char": "座",
+      "file": "5ea7.json",
+      "strokes": 10
+    },
+    {
+      "char": "康",
+      "file": "5eb7.json",
+      "strokes": 11
+    },
+    {
+      "char": "开",
+      "file": "5f00.json",
+      "strokes": 4
+    },
+    {
+      "char": "弹",
+      "file": "5f39.json",
+      "strokes": 11
+    },
+    {
+      "char": "当",
+      "file": "5f53.json",
+      "strokes": 6
+    },
+    {
+      "char": "录",
+      "file": "5f55.json",
+      "strokes": 8
+    },
+    {
+      "char": "彩",
+      "file": "5f69.json",
+      "strokes": 11
+    },
+    {
+      "char": "征",
+      "file": "5f81.json",
+      "strokes": 8
+    },
+    {
+      "char": "微",
+      "file": "5fae.json",
+      "strokes": 13
+    },
+    {
+      "char": "心",
+      "file": "5fc3.json",
+      "strokes": 4
+    },
+    {
+      "char": "忌",
+      "file": "5fcc.json",
+      "strokes": 7
+    },
+    {
+      "char": "志",
+      "file": "5fd7.json",
+      "strokes": 7
+    },
+    {
+      "char": "快",
+      "file": "5feb.json",
+      "strokes": 7
+    },
+    {
+      "char": "态",
+      "file": "6001.json",
+      "strokes": 8
+    },
+    {
+      "char": "急",
+      "file": "6025.json",
+      "strokes": 9
+    },
+    {
+      "char": "息",
+      "file": "606f.json",
+      "strokes": 10
+    },
+    {
+      "char": "情",
+      "file": "60c5.json",
+      "strokes": 11
+    },
+    {
+      "char": "惠",
+      "file": "60e0.json",
+      "strokes": 12
+    },
+    {
+      "char": "感",
+      "file": "611f.json",
+      "strokes": 13
+    },
+    {
+      "char": "愿",
+      "file": "613f.json",
+      "strokes": 14
+    },
+    {
+      "char": "截",
+      "file": "622a.json",
+      "strokes": 14
+    },
+    {
+      "char": "户",
+      "file": "6237.json",
+      "strokes": 4
+    },
+    {
+      "char": "房",
+      "file": "623f.json",
+      "strokes": 8
+    },
+    {
+      "char": "所",
+      "file": "6240.json",
+      "strokes": 8
+    },
+    {
+      "char": "扇",
+      "file": "6247.json",
+      "strokes": 10
+    },
+    {
+      "char": "手",
+      "file": "624b.json",
+      "strokes": 4
+    },
+    {
+      "char": "打",
+      "file": "6253.json",
+      "strokes": 5
+    },
+    {
+      "char": "扣",
+      "file": "6263.json",
+      "strokes": 6
+    },
+    {
+      "char": "扫",
+      "file": "626b.json",
+      "strokes": 6
+    },
+    {
+      "char": "扬",
+      "file": "626c.json",
+      "strokes": 6
+    },
+    {
+      "char": "扰",
+      "file": "6270.json",
+      "strokes": 7
+    },
+    {
+      "char": "扶",
+      "file": "6276.json",
+      "strokes": 7
+    },
+    {
+      "char": "批",
+      "file": "6279.json",
+      "strokes": 7
+    },
+    {
+      "char": "把",
+      "file": "628a.json",
+      "strokes": 7
+    },
+    {
+      "char": "投",
+      "file": "6295.json",
+      "strokes": 7
+    },
+    {
+      "char": "折",
+      "file": "6298.json",
+      "strokes": 7
+    },
+    {
+      "char": "抢",
+      "file": "62a2.json",
+      "strokes": 7
+    },
+    {
+      "char": "护",
+      "file": "62a4.json",
+      "strokes": 7
+    },
+    {
+      "char": "报",
+      "file": "62a5.json",
+      "strokes": 7
+    },
+    {
+      "char": "抹",
+      "file": "62b9.json",
+      "strokes": 8
+    },
+    {
+      "char": "押",
+      "file": "62bc.json",
+      "strokes": 8
+    },
+    {
+      "char": "抽",
+      "file": "62bd.json",
+      "strokes": 8
+    },
+    {
+      "char": "拍",
+      "file": "62cd.json",
+      "strokes": 8
+    },
+    {
+      "char": "拖",
+      "file": "62d6.json",
+      "strokes": 8
+    },
+    {
+      "char": "拦",
+      "file": "62e6.json",
+      "strokes": 8
+    },
+    {
+      "char": "拨",
+      "file": "62e8.json",
+      "strokes": 8
+    },
+    {
+      "char": "择",
+      "file": "62e9.json",
+      "strokes": 8
+    },
+    {
+      "char": "拾",
+      "file": "62fe.json",
+      "strokes": 9
+    },
+    {
+      "char": "挂",
+      "file": "6302.json",
+      "strokes": 9
+    },
+    {
+      "char": "指",
+      "file": "6307.json",
+      "strokes": 9
+    },
+    {
+      "char": "挑",
+      "file": "6311.json",
+      "strokes": 9
+    },
+    {
+      "char": "换",
+      "file": "6362.json",
+      "strokes": 10
+    },
+    {
+      "char": "据",
+      "file": "636e.json",
+      "strokes": 11
+    },
+    {
+      "char": "排",
+      "file": "6392.json",
+      "strokes": 11
+    },
+    {
+      "char": "探",
+      "file": "63a2.json",
+      "strokes": 11
+    },
+    {
+      "char": "接",
+      "file": "63a5.json",
+      "strokes": 11
+    },
+    {
+      "char": "控",
+      "file": "63a7.json",
+      "strokes": 11
+    },
+    {
+      "char": "提",
+      "file": "63d0.json",
+      "strokes": 12
+    },
+    {
+      "char": "插",
+      "file": "63d2.json",
+      "strokes": 12
+    },
+    {
+      "char": "搜",
+      "file": "641c.json",
+      "strokes": 12
+    },
+    {
+      "char": "摄",
+      "file": "6444.json",
+      "strokes": 13
+    },
+    {
+      "char": "擦",
+      "file": "64e6.json",
+      "strokes": 17
+    },
+    {
+      "char": "支",
+      "file": "652f.json",
+      "strokes": 4
+    },
+    {
+      "char": "收",
+      "file": "6536.json",
+      "strokes": 6
+    },
+    {
+      "char": "改",
+      "file": "6539.json",
+      "strokes": 7
+    },
+    {
+      "char": "政",
+      "file": "653f.json",
+      "strokes": 9
+    },
+    {
+      "char": "效",
+      "file": "6548.json",
+      "strokes": 10
+    },
+    {
+      "char": "救",
+      "file": "6551.json",
+      "strokes": 11
+    },
+    {
+      "char": "散",
+      "file": "6563.json",
+      "strokes": 12
+    },
+    {
+      "char": "数",
+      "file": "6570.json",
+      "strokes": 13
+    },
+    {
+      "char": "整",
+      "file": "6574.json",
+      "strokes": 16
+    },
+    {
+      "char": "料",
+      "file": "6599.json",
+      "strokes": 10
+    },
+    {
+      "char": "断",
+      "file": "65ad.json",
+      "strokes": 11
+    },
+    {
+      "char": "方",
+      "file": "65b9.json",
+      "strokes": 4
+    },
+    {
+      "char": "日",
+      "file": "65e5.json",
+      "strokes": 4
+    },
+    {
+      "char": "时",
+      "file": "65f6.json",
+      "strokes": 7
+    },
+    {
+      "char": "明",
+      "file": "660e.json",
+      "strokes": 8
+    },
+    {
+      "char": "易",
+      "file": "6613.json",
+      "strokes": 8
+    },
+    {
+      "char": "暖",
+      "file": "6696.json",
+      "strokes": 13
+    },
+    {
+      "char": "有",
+      "file": "6709.json",
+      "strokes": 6
+    },
+    {
+      "char": "服",
+      "file": "670d.json",
+      "strokes": 8
+    },
+    {
+      "char": "期",
+      "file": "671f.json",
+      "strokes": 12
+    },
+    {
+      "char": "木",
+      "file": "6728.json",
+      "strokes": 4
+    },
+    {
+      "char": "未",
+      "file": "672a.json",
+      "strokes": 5
+    },
+    {
+      "char": "末",
+      "file": "672b.json",
+      "strokes": 5
+    },
+    {
+      "char": "本",
+      "file": "672c.json",
+      "strokes": 5
+    },
+    {
+      "char": "术",
+      "file": "672f.json",
+      "strokes": 5
+    },
+    {
+      "char": "机",
+      "file": "673a.json",
+      "strokes": 6
+    },
+    {
+      "char": "材",
+      "file": "6750.json",
+      "strokes": 7
+    },
+    {
+      "char": "村",
+      "file": "6751.json",
+      "strokes": 7
+    },
+    {
+      "char": "条",
+      "file": "6761.json",
+      "strokes": 7
+    },
+    {
+      "char": "来",
+      "file": "6765.json",
+      "strokes": 7
+    },
+    {
+      "char": "板",
+      "file": "677f.json",
+      "strokes": 8
+    },
+    {
+      "char": "果",
+      "file": "679c.json",
+      "strokes": 8
+    },
+    {
+      "char": "架",
+      "file": "67b6.json",
+      "strokes": 9
+    },
+    {
+      "char": "柜",
+      "file": "67dc.json",
+      "strokes": 8
+    },
+    {
+      "char": "查",
+      "file": "67e5.json",
+      "strokes": 9
+    },
+    {
+      "char": "标",
+      "file": "6807.json",
+      "strokes": 9
+    },
+    {
+      "char": "核",
+      "file": "6838.json",
+      "strokes": 10
+    },
+    {
+      "char": "格",
+      "file": "683c.json",
+      "strokes": 10
+    },
+    {
+      "char": "案",
+      "file": "6848.json",
+      "strokes": 10
+    },
+    {
+      "char": "桌",
+      "file": "684c.json",
+      "strokes": 10
+    },
+    {
+      "char": "桥",
+      "file": "6865.json",
+      "strokes": 10
+    },
+    {
+      "char": "梯",
+      "file": "68af.json",
+      "strokes": 11
+    },
+    {
+      "char": "检",
+      "file": "68c0.json",
+      "strokes": 11
+    },
+    {
+      "char": "楼",
+      "file": "697c.json",
+      "strokes": 13
+    },
+    {
+      "char": "欠",
+      "file": "6b20.json",
+      "strokes": 4
+    },
+    {
+      "char": "次",
+      "file": "6b21.json",
+      "strokes": 6
+    },
+    {
+      "char": "款",
+      "file": "6b3e.json",
+      "strokes": 12
+    },
+    {
+      "char": "止",
+      "file": "6b62.json",
+      "strokes": 4
+    },
+    {
+      "char": "正",
+      "file": "6b63.json",
+      "strokes": 5
+    },
+    {
+      "char": "步",
+      "file": "6b65.json",
+      "strokes": 7
+    },
+    {
+      "char": "残",
+      "file": "6b8b.json",
+      "strokes": 9
+    },
+    {
+      "char": "气",
+      "file": "6c14.json",
+      "strokes": 4
+    },
+    {
+      "char": "氧",
+      "file": "6c27.json",
+      "strokes": 10
+    },
+    {
+      "char": "水",
+      "file": "6c34.json",
+      "strokes": 4
+    },
+    {
+      "char": "汇",
+      "file": "6c47.json",
+      "strokes": 5
+    },
+    {
+      "char": "池",
+      "file": "6c60.json",
+      "strokes": 6
+    },
+    {
+      "char": "汤",
+      "file": "6c64.json",
+      "strokes": 6
+    },
+    {
+      "char": "油",
+      "file": "6cb9.json",
+      "strokes": 8
+    },
+    {
+      "char": "泄",
+      "file": "6cc4.json",
+      "strokes": 8
+    },
+    {
+      "char": "法",
+      "file": "6cd5.json",
+      "strokes": 8
+    },
+    {
+      "char": "泡",
+      "file": "6ce1.json",
+      "strokes": 8
+    },
+    {
+      "char": "波",
+      "file": "6ce2.json",
+      "strokes": 8
+    },
+    {
+      "char": "注",
+      "file": "6ce8.json",
+      "strokes": 8
+    },
+    {
+      "char": "洁",
+      "file": "6d01.json",
+      "strokes": 9
+    },
+    {
+      "char": "洗",
+      "file": "6d17.json",
+      "strokes": 9
+    },
+    {
+      "char": "活",
+      "file": "6d3b.json",
+      "strokes": 9
+    },
+    {
+      "char": "派",
+      "file": "6d3e.json",
+      "strokes": 9
+    },
+    {
+      "char": "流",
+      "file": "6d41.json",
+      "strokes": 10
+    },
+    {
+      "char": "消",
+      "file": "6d88.json",
+      "strokes": 10
+    },
+    {
+      "char": "液",
+      "file": "6db2.json",
+      "strokes": 11
+    },
+    {
+      "char": "温",
+      "file": "6e29.json",
+      "strokes": 12
+    },
+    {
+      "char": "满",
+      "file": "6ee1.json",
+      "strokes": 13
+    },
+    {
+      "char": "漏",
+      "file": "6f0f.json",
+      "strokes": 14
+    },
+    {
+      "char": "火",
+      "file": "706b.json",
+      "strokes": 4
+    },
+    {
+      "char": "灯",
+      "file": "706f.json",
+      "strokes": 6
+    },
+    {
+      "char": "炉",
+      "file": "7089.json",
+      "strokes": 8
+    },
+    {
+      "char": "点",
+      "file": "70b9.json",
+      "strokes": 9
+    },
+    {
+      "char": "烟",
+      "file": "70df.json",
+      "strokes": 10
+    },
+    {
+      "char": "烧",
+      "file": "70e7.json",
+      "strokes": 10
+    },
+    {
+      "char": "热",
+      "file": "70ed.json",
+      "strokes": 10
+    },
+    {
+      "char": "照",
+      "file": "7167.json",
+      "strokes": 13
+    },
+    {
+      "char": "熟",
+      "file": "719f.json",
+      "strokes": 15
+    },
+    {
+      "char": "燃",
+      "file": "71c3.json",
+      "strokes": 16
+    },
+    {
+      "char": "片",
+      "file": "7247.json",
+      "strokes": 4
+    },
+    {
+      "char": "版",
+      "file": "7248.json",
+      "strokes": 8
+    },
+    {
+      "char": "牌",
+      "file": "724c.json",
+      "strokes": 12
+    },
+    {
+      "char": "牙",
+      "file": "7259.json",
+      "strokes": 4
+    },
+    {
+      "char": "物",
+      "file": "7269.json",
+      "strokes": 8
+    },
+    {
+      "char": "状",
+      "file": "72b6.json",
+      "strokes": 7
+    },
+    {
+      "char": "猫",
+      "file": "732b.json",
+      "strokes": 11
+    },
+    {
+      "char": "率",
+      "file": "7387.json",
+      "strokes": 11
+    },
+    {
+      "char": "现",
+      "file": "73b0.json",
+      "strokes": 8
+    },
+    {
+      "char": "班",
+      "file": "73ed.json",
+      "strokes": 10
+    },
+    {
+      "char": "理",
+      "file": "7406.json",
+      "strokes": 11
+    },
+    {
+      "char": "瓶",
+      "file": "74f6.json",
+      "strokes": 10
+    },
+    {
+      "char": "生",
+      "file": "751f.json",
+      "strokes": 5
+    },
+    {
+      "char": "用",
+      "file": "7528.json",
+      "strokes": 5
+    },
+    {
+      "char": "申",
+      "file": "7533.json",
+      "strokes": 5
+    },
+    {
+      "char": "电",
+      "file": "7535.json",
+      "strokes": 5
+    },
+    {
+      "char": "留",
+      "file": "7559.json",
+      "strokes": 10
+    },
+    {
+      "char": "疫",
+      "file": "75ab.json",
+      "strokes": 9
+    },
+    {
+      "char": "疾",
+      "file": "75be.json",
+      "strokes": 10
+    },
+    {
+      "char": "病",
+      "file": "75c5.json",
+      "strokes": 10
+    },
+    {
+      "char": "症",
+      "file": "75c7.json",
+      "strokes": 10
+    },
+    {
+      "char": "登",
+      "file": "767b.json",
+      "strokes": 12
+    },
+    {
+      "char": "的",
+      "file": "7684.json",
+      "strokes": 8
+    },
+    {
+      "char": "皮",
+      "file": "76ae.json",
+      "strokes": 5
+    },
+    {
+      "char": "监",
+      "file": "76d1.json",
+      "strokes": 10
+    },
+    {
+      "char": "盒",
+      "file": "76d2.json",
+      "strokes": 11
+    },
+    {
+      "char": "盖",
+      "file": "76d6.json",
+      "strokes": 11
+    },
+    {
+      "char": "盘",
+      "file": "76d8.json",
+      "strokes": 11
+    },
+    {
+      "char": "目",
+      "file": "76ee.json",
+      "strokes": 5
+    },
+    {
+      "char": "相",
+      "file": "76f8.json",
+      "strokes": 9
+    },
+    {
+      "char": "省",
+      "file": "7701.json",
+      "strokes": 9
+    },
+    {
+      "char": "看",
+      "file": "770b.json",
+      "strokes": 9
+    },
+    {
+      "char": "眼",
+      "file": "773c.json",
+      "strokes": 11
+    },
+    {
+      "char": "知",
+      "file": "77e5.json",
+      "strokes": 8
+    },
+    {
+      "char": "短",
+      "file": "77ed.json",
+      "strokes": 12
+    },
+    {
+      "char": "码",
+      "file": "7801.json",
+      "strokes": 8
+    },
+    {
+      "char": "硬",
+      "file": "786c.json",
+      "strokes": 12
+    },
+    {
+      "char": "确",
+      "file": "786e.json",
+      "strokes": 12
+    },
+    {
+      "char": "碗",
+      "file": "7897.json",
+      "strokes": 13
+    },
+    {
+      "char": "示",
+      "file": "793a.json",
+      "strokes": 5
+    },
+    {
+      "char": "社",
+      "file": "793e.json",
+      "strokes": 7
+    },
+    {
+      "char": "票",
+      "file": "7968.json",
+      "strokes": 11
+    },
+    {
+      "char": "禁",
+      "file": "7981.json",
+      "strokes": 13
+    },
+    {
+      "char": "科",
+      "file": "79d1.json",
+      "strokes": 9
+    },
+    {
+      "char": "积",
+      "file": "79ef.json",
+      "strokes": 10
+    },
+    {
+      "char": "程",
+      "file": "7a0b.json",
+      "strokes": 12
+    },
+    {
+      "char": "税",
+      "file": "7a0e.json",
+      "strokes": 12
+    },
+    {
+      "char": "空",
+      "file": "7a7a.json",
+      "strokes": 8
+    },
+    {
+      "char": "穿",
+      "file": "7a7f.json",
+      "strokes": 9
+    },
+    {
+      "char": "窗",
+      "file": "7a97.json",
+      "strokes": 12
+    },
+    {
+      "char": "站",
+      "file": "7ad9.json",
+      "strokes": 10
+    },
+    {
+      "char": "章",
+      "file": "7ae0.json",
+      "strokes": 11
+    },
+    {
+      "char": "端",
+      "file": "7aef.json",
+      "strokes": 14
+    },
+    {
+      "char": "签",
+      "file": "7b7e.json",
+      "strokes": 13
+    },
+    {
+      "char": "箱",
+      "file": "7bb1.json",
+      "strokes": 15
+    },
+    {
+      "char": "籍",
+      "file": "7c4d.json",
+      "strokes": 20
+    },
+    {
+      "char": "粉",
+      "file": "7c89.json",
+      "strokes": 10
+    },
+    {
+      "char": "精",
+      "file": "7cbe.json",
+      "strokes": 14
+    },
+    {
+      "char": "系",
+      "file": "7cfb.json",
+      "strokes": 7
+    },
+    {
+      "char": "索",
+      "file": "7d22.json",
+      "strokes": 10
+    },
+    {
+      "char": "红",
+      "file": "7ea2.json",
+      "strokes": 6
+    },
+    {
+      "char": "约",
+      "file": "7ea6.json",
+      "strokes": 6
+    },
+    {
+      "char": "纸",
+      "file": "7eb8.json",
+      "strokes": 7
+    },
+    {
+      "char": "线",
+      "file": "7ebf.json",
+      "strokes": 8
+    },
+    {
+      "char": "细",
+      "file": "7ec6.json",
+      "strokes": 8
+    },
+    {
+      "char": "终",
+      "file": "7ec8.json",
+      "strokes": 8
+    },
+    {
+      "char": "结",
+      "file": "7ed3.json",
+      "strokes": 9
+    },
+    {
+      "char": "维",
+      "file": "7ef4.json",
+      "strokes": 11
+    },
+    {
+      "char": "绿",
+      "file": "7eff.json",
+      "strokes": 11
+    },
+    {
+      "char": "缴",
+      "file": "7f34.json",
+      "strokes": 16
+    },
+    {
+      "char": "缺",
+      "file": "7f3a.json",
+      "strokes": 10
+    },
+    {
+      "char": "网",
+      "file": "7f51.json",
+      "strokes": 6
+    },
+    {
+      "char": "置",
+      "file": "7f6e.json",
+      "strokes": 13
+    },
+    {
+      "char": "群",
+      "file": "7fa4.json",
+      "strokes": 13
+    },
+    {
+      "char": "老",
+      "file": "8001.json",
+      "strokes": 6
+    },
+    {
+      "char": "者",
+      "file": "8005.json",
+      "strokes": 8
+    },
+    {
+      "char": "耳",
+      "file": "8033.json",
+      "strokes": 6
+    },
+    {
+      "char": "职",
+      "file": "804c.json",
+      "strokes": 11
+    },
+    {
+      "char": "联",
+      "file": "8054.json",
+      "strokes": 12
+    },
+    {
+      "char": "胁",
+      "file": "80c1.json",
+      "strokes": 8
+    },
+    {
+      "char": "脏",
+      "file": "810f.json",
+      "strokes": 10
+    },
+    {
+      "char": "脚",
+      "file": "811a.json",
+      "strokes": 11
+    },
+    {
+      "char": "脸",
+      "file": "8138.json",
+      "strokes": 11
+    },
+    {
+      "char": "腹",
+      "file": "8179.json",
+      "strokes": 13
+    },
+    {
+      "char": "膜",
+      "file": "819c.json",
+      "strokes": 14
+    },
+    {
+      "char": "自",
+      "file": "81ea.json",
+      "strokes": 6
+    },
+    {
+      "char": "航",
+      "file": "822a.json",
+      "strokes": 10
+    },
+    {
+      "char": "节",
+      "file": "8282.json",
+      "strokes": 5
+    },
+    {
+      "char": "苗",
+      "file": "82d7.json",
+      "strokes": 8
+    },
+    {
+      "char": "药",
+      "file": "836f.json",
+      "strokes": 9
+    },
+    {
+      "char": "菜",
+      "file": "83dc.json",
+      "strokes": 11
+    },
+    {
+      "char": "蓝",
+      "file": "84dd.json",
+      "strokes": 13
+    },
+    {
+      "char": "藏",
+      "file": "85cf.json",
+      "strokes": 17
+    },
+    {
+      "char": "虚",
+      "file": "865a.json",
+      "strokes": 11
+    },
+    {
+      "char": "血",
+      "file": "8840.json",
+      "strokes": 6
+    },
+    {
+      "char": "行",
+      "file": "884c.json",
+      "strokes": 6
+    },
+    {
+      "char": "衣",
+      "file": "8863.json",
+      "strokes": 6
+    },
+    {
+      "char": "补",
+      "file": "8865.json",
+      "strokes": 7
+    },
+    {
+      "char": "表",
+      "file": "8868.json",
+      "strokes": 8
+    },
+    {
+      "char": "袋",
+      "file": "888b.json",
+      "strokes": 11
+    },
+    {
+      "char": "被",
+      "file": "88ab.json",
+      "strokes": 10
+    },
+    {
+      "char": "装",
+      "file": "88c5.json",
+      "strokes": 12
+    },
+    {
+      "char": "要",
+      "file": "8981.json",
+      "strokes": 9
+    },
+    {
+      "char": "规",
+      "file": "89c4.json",
+      "strokes": 8
+    },
+    {
+      "char": "视",
+      "file": "89c6.json",
+      "strokes": 8
+    },
+    {
+      "char": "解",
+      "file": "89e3.json",
+      "strokes": 13
+    },
+    {
+      "char": "警",
+      "file": "8b66.json",
+      "strokes": 19
+    },
+    {
+      "char": "计",
+      "file": "8ba1.json",
+      "strokes": 4
+    },
+    {
+      "char": "认",
+      "file": "8ba4.json",
+      "strokes": 4
+    },
+    {
+      "char": "让",
+      "file": "8ba9.json",
+      "strokes": 5
+    },
+    {
+      "char": "讯",
+      "file": "8baf.json",
+      "strokes": 5
+    },
+    {
+      "char": "记",
+      "file": "8bb0.json",
+      "strokes": 5
+    },
+    {
+      "char": "设",
+      "file": "8bbe.json",
+      "strokes": 6
+    },
+    {
+      "char": "证",
+      "file": "8bc1.json",
+      "strokes": 7
+    },
+    {
+      "char": "评",
+      "file": "8bc4.json",
+      "strokes": 7
+    },
+    {
+      "char": "识",
+      "file": "8bc6.json",
+      "strokes": 7
+    },
+    {
+      "char": "诉",
+      "file": "8bc9.json",
+      "strokes": 7
+    },
+    {
+      "char": "诊",
+      "file": "8bca.json",
+      "strokes": 7
+    },
+    {
+      "char": "试",
+      "file": "8bd5.json",
+      "strokes": 8
+    },
+    {
+      "char": "话",
+      "file": "8bdd.json",
+      "strokes": 8
+    },
+    {
+      "char": "详",
+      "file": "8be6.json",
+      "strokes": 8
+    },
+    {
+      "char": "语",
+      "file": "8bed.json",
+      "strokes": 9
+    },
+    {
+      "char": "诱",
+      "file": "8bf1.json",
+      "strokes": 9
+    },
+    {
+      "char": "说",
+      "file": "8bf4.json",
+      "strokes": 9
+    },
+    {
+      "char": "请",
+      "file": "8bf7.json",
+      "strokes": 10
+    },
+    {
+      "char": "调",
+      "file": "8c03.json",
+      "strokes": 10
+    },
+    {
+      "char": "账",
+      "file": "8d26.json",
+      "strokes": 8
+    },
+    {
+      "char": "货",
+      "file": "8d27.json",
+      "strokes": 8
+    },
+    {
+      "char": "购",
+      "file": "8d2d.json",
+      "strokes": 8
+    },
+    {
+      "char": "贴",
+      "file": "8d34.json",
+      "strokes": 9
+    },
+    {
+      "char": "费",
+      "file": "8d39.json",
+      "strokes": 9
+    },
+    {
+      "char": "资",
+      "file": "8d44.json",
+      "strokes": 10
+    },
+    {
+      "char": "赔",
+      "file": "8d54.json",
+      "strokes": 12
+    },
+    {
+      "char": "起",
+      "file": "8d77.json",
+      "strokes": 10
+    },
+    {
+      "char": "超",
+      "file": "8d85.json",
+      "strokes": 12
+    },
+    {
+      "char": "路",
+      "file": "8def.json",
+      "strokes": 13
+    },
+    {
+      "char": "身",
+      "file": "8eab.json",
+      "strokes": 7
+    },
+    {
+      "char": "车",
+      "file": "8f66.json",
+      "strokes": 4
+    },
+    {
+      "char": "转",
+      "file": "8f6c.json",
+      "strokes": 8
+    },
+    {
+      "char": "软",
+      "file": "8f6f.json",
+      "strokes": 8
+    },
+    {
+      "char": "载",
+      "file": "8f7d.json",
+      "strokes": 10
+    },
+    {
+      "char": "输",
+      "file": "8f93.json",
+      "strokes": 13
+    },
+    {
+      "char": "过",
+      "file": "8fc7.json",
+      "strokes": 6
+    },
+    {
+      "char": "运",
+      "file": "8fd0.json",
+      "strokes": 7
+    },
+    {
+      "char": "返",
+      "file": "8fd4.json",
+      "strokes": 7
+    },
+    {
+      "char": "还",
+      "file": "8fd8.json",
+      "strokes": 7
+    },
+    {
+      "char": "进",
+      "file": "8fdb.json",
+      "strokes": 7
+    },
+    {
+      "char": "远",
+      "file": "8fdc.json",
+      "strokes": 7
+    },
+    {
+      "char": "退",
+      "file": "9000.json",
+      "strokes": 9
+    },
+    {
+      "char": "选",
+      "file": "9009.json",
+      "strokes": 9
+    },
+    {
+      "char": "透",
+      "file": "900f.json",
+      "strokes": 10
+    },
+    {
+      "char": "递",
+      "file": "9012.json",
+      "strokes": 10
+    },
+    {
+      "char": "途",
+      "file": "9014.json",
+      "strokes": 10
+    },
+    {
+      "char": "通",
+      "file": "901a.json",
+      "strokes": 10
+    },
+    {
+      "char": "道",
+      "file": "9053.json",
+      "strokes": 12
+    },
+    {
+      "char": "遥",
+      "file": "9065.json",
+      "strokes": 13
+    },
+    {
+      "char": "邮",
+      "file": "90ae.json",
+      "strokes": 7
+    },
+    {
+      "char": "部",
+      "file": "90e8.json",
+      "strokes": 10
+    },
+    {
+      "char": "醒",
+      "file": "9192.json",
+      "strokes": 16
+    },
+    {
+      "char": "量",
+      "file": "91cf.json",
+      "strokes": 12
+    },
+    {
+      "char": "金",
+      "file": "91d1.json",
+      "strokes": 8
+    },
+    {
+      "char": "针",
+      "file": "9488.json",
+      "strokes": 7
+    },
+    {
+      "char": "钱",
+      "file": "94b1.json",
+      "strokes": 10
+    },
+    {
+      "char": "铁",
+      "file": "94c1.json",
+      "strokes": 10
+    },
+    {
+      "char": "铃",
+      "file": "94c3.json",
+      "strokes": 10
+    },
+    {
+      "char": "银",
+      "file": "94f6.json",
+      "strokes": 11
+    },
+    {
+      "char": "铺",
+      "file": "94fa.json",
+      "strokes": 12
+    },
+    {
+      "char": "销",
+      "file": "9500.json",
+      "strokes": 12
+    },
+    {
+      "char": "锁",
+      "file": "9501.json",
+      "strokes": 12
+    },
+    {
+      "char": "锅",
+      "file": "9505.json",
+      "strokes": 12
+    },
+    {
+      "char": "键",
+      "file": "952e.json",
+      "strokes": 13
+    },
+    {
+      "char": "长",
+      "file": "957f.json",
+      "strokes": 4
+    },
+    {
+      "char": "门",
+      "file": "95e8.json",
+      "strokes": 3
+    },
+    {
+      "char": "问",
+      "file": "95ee.json",
+      "strokes": 6
+    },
+    {
+      "char": "队",
+      "file": "961f.json",
+      "strokes": 4
+    },
+    {
+      "char": "阳",
+      "file": "9633.json",
+      "strokes": 6
+    },
+    {
+      "char": "阶",
+      "file": "9636.json",
+      "strokes": 6
+    },
+    {
+      "char": "降",
+      "file": "964d.json",
+      "strokes": 8
+    },
+    {
+      "char": "限",
+      "file": "9650.json",
+      "strokes": 8
+    },
+    {
+      "char": "院",
+      "file": "9662.json",
+      "strokes": 9
+    },
+    {
+      "char": "险",
+      "file": "9669.json",
+      "strokes": 9
+    },
+    {
+      "char": "陪",
+      "file": "966a.json",
+      "strokes": 10
+    },
+    {
+      "char": "零",
+      "file": "96f6.json",
+      "strokes": 13
+    },
+    {
+      "char": "震",
+      "file": "9707.json",
+      "strokes": 15
+    },
+    {
+      "char": "露",
+      "file": "9732.json",
+      "strokes": 21
+    },
+    {
+      "char": "面",
+      "file": "9762.json",
+      "strokes": 9
+    },
+    {
+      "char": "音",
+      "file": "97f3.json",
+      "strokes": 9
+    },
+    {
+      "char": "页",
+      "file": "9875.json",
+      "strokes": 6
+    },
+    {
+      "char": "预",
+      "file": "9884.json",
+      "strokes": 10
+    },
+    {
+      "char": "领",
+      "file": "9886.json",
+      "strokes": 11
+    },
+    {
+      "char": "频",
+      "file": "9891.json",
+      "strokes": 13
+    },
+    {
+      "char": "额",
+      "file": "989d.json",
+      "strokes": 15
+    },
+    {
+      "char": "风",
+      "file": "98ce.json",
+      "strokes": 4
+    },
+    {
+      "char": "食",
+      "file": "98df.json",
+      "strokes": 9
+    },
+    {
+      "char": "餐",
+      "file": "9910.json",
+      "strokes": 16
+    },
+    {
+      "char": "饭",
+      "file": "996d.json",
+      "strokes": 7
+    },
+    {
+      "char": "首",
+      "file": "9996.json",
+      "strokes": 9
+    },
+    {
+      "char": "马",
+      "file": "9a6c.json",
+      "strokes": 3
+    },
+    {
+      "char": "验",
+      "file": "9a8c.json",
+      "strokes": 10
+    },
+    {
+      "char": "骗",
+      "file": "9a97.json",
+      "strokes": 12
+    },
+    {
+      "char": "高",
+      "file": "9ad8.json",
+      "strokes": 10
+    },
+    {
+      "char": "鲜",
+      "file": "9c9c.json",
+      "strokes": 14
+    },
+    {
+      "char": "麦",
+      "file": "9ea6.json",
+      "strokes": 7
+    },
+    {
+      "char": "黑",
+      "file": "9ed1.json",
+      "strokes": 12
+    },
+    {
+      "char": "龙",
+      "file": "9f99.json",
+      "strokes": 5
+    }
+  ]
+}

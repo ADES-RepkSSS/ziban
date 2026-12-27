@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import {
   completeCard,
   ensureSession,
@@ -104,11 +104,6 @@ function StudyScreen({ card, session, currentIndex, onNext }: StudyScreenProps) 
     window.setTimeout(() => speech.playCard(), 250);
   };
 
-  const imageLabel = useMemo(
-    () => (card.image.alt ? `看图：${card.image.alt}` : '看图'),
-    [card.image.alt],
-  );
-
   return (
     <div className="study">
       <div className="study__top">
@@ -167,7 +162,7 @@ function StudyScreen({ card, session, currentIndex, onNext }: StudyScreenProps) 
       <p className="study__hint">
         <Icon name="ear" size={20} />
         <span>
-          {imageLabel}；点字能单独听，点句子听它怎么用。
+          点字听读音、看笔顺；点图听一听；点句子听它怎么用。
           {isLast ? ' 就剩这一个了。' : ` 还剩 ${remaining} 个。`}
         </span>
       </p>

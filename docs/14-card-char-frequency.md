@@ -291,7 +291,7 @@ work/char-stats/                       可选的生成报告（不参与构建�
 - 默认只读；只有 `--output` 会写文件。不会调用网络、不会写 `content/`。
 - 新增统计字段时，在 `scripts/lib/card-char-frequency.mjs` 的 `SUPPORTED_FIELDS` / `FIELD_ALIASES` / `fieldValue()` 三处同步，并更新本文第 3、4 节。
 - 目录扫描规则集中在 `scripts/card-char-frequency.mjs` 的 `CARD_FILE_PATTERN` / `BATCH_FILE_PATTERN`；扩大规则时注意不要误读 `visuals.json`、`seed.json`、预览 HTML 或生成 JSON。
-- 本工具目前没有加入 `pnpm test` 的 74 个测试（避免为一个离线小工具改动既有测试基线）；可用 `--help`、`--top`、单文件/目录输入和下面的命令手工验收。
+- 本工具目前没有加入 `pnpm test` 的 76 个测试（避免为一个离线小工具改动既有测试基线）；可用 `--help`、`--top`、单文件/目录输入和下面的命令手工验收。
 
 ### 8.1 手工验收
 

@@ -178,7 +178,7 @@ packages/core/src/desktop.ts                      公共配置与 CloudSpeechRes
 ## 7. 验收清单
 
 - [x] `pnpm typecheck` 通过
-- [x] `pnpm test` 74 个测试通过（新增 3 个端点校验测试）
+- [x] `pnpm test` 76 个测试通过（新增 3 个端点校验测试）
 - [x] `pnpm desktop:build` 通过
 - [x] 桌面版本地 mock `/v1/audio/speech` 端到端：配置保存 → 设置切换 → 点“念给我听” → 请求带 `Bearer`、文本、模型、音色 → 返回音频并播放
 - [x] 网页版 OpenAI 兼容 CORS mock 端到端：设置页保存 localStorage → 打开 → 浏览器直接请求 → 带 `Origin`/`Bearer` → 音频播放

@@ -19,10 +19,11 @@
     "pnpm": ">=11"
   },
   "scripts": {
-    "dev": "pnpm content:build && pnpm --filter @ziban/web dev",
-    "build": "pnpm content:build && pnpm --filter @ziban/web build",
+    "dev": "pnpm content:build && pnpm stroke:build && pnpm --filter @ziban/web dev",
+    "build": "pnpm content:build && pnpm stroke:build && pnpm --filter @ziban/web build",
     "preview": "pnpm --filter @ziban/web preview",
     "content:build": "node scripts/build-content.mjs",
+    "stroke:build": "node scripts/build-stroke-data.mjs",
     "content:validate": "node scripts/validate-content.mjs",
     "cards:chars": "node scripts/card-char-frequency.mjs",
     "corpus:validate": "node scripts/validate-corpus.mjs",
@@ -32,7 +33,7 @@
     "check:github": "node tools/check-github-files.cjs",
     "check": "pnpm content:validate && node scripts/corpus-lint.mjs && pnpm typecheck && pnpm test && pnpm build && pnpm check:github",
     "screenshot": "node scripts/screenshot.mjs",
-    "desktop:build": "pnpm content:build && pnpm --filter @ziban/web build && node scripts/build-desktop.mjs && pnpm desktop:prepare",
+    "desktop:build": "pnpm content:build && pnpm stroke:build && pnpm --filter @ziban/web build && node scripts/build-desktop.mjs && pnpm desktop:prepare",
     "desktop:prepare": "node scripts/prepare-desktop.mjs",
     "desktop:start": "node scripts/launch-electron.mjs",
     "desktop:package": "node scripts/package-desktop.mjs",
@@ -48,6 +49,7 @@
   },
   "devDependencies": {
     "esbuild": "0.25.9",
+    "hanzi-writer-data": "2.0.1",
     "playwright-core": "1.55.0",
     "typescript": "5.9.3",
     "vite": "7.1.7",

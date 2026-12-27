@@ -16,11 +16,11 @@
 | 演示站 | <https://ades-repksss.github.io/ziban/>（已验证 HTTP 200） |
 | 分支 | `main`，`origin` 已配置 |
 | 最近提交（交接前） | `9fef805 docs: fix card frequency handoff links`；学习进度迁移见本次提交 |
-| 本次变更 | 2026-12-19 工作区：新增学习进度复制文本（Web/桌面通用；docs/15）；字卡 550 张 + 552 SVG + 字库分页；云端 TTS；语料 293 条 |
+| 本次变更 | 2026-12-27 工作区：新增看笔顺（点字换图/自动读字/点区域逐笔；docs/16）；学习进度复制文本；字卡 550 张 + 552 SVG；云端 TTS；语料 293 条 |
 | 本地路径 | `D:\haness_agent\help_old` |
 | 包管理 | pnpm 11.21.0（`packageManager` 已锁定） |
 | Node | 本机 24；CI 用 22；`engines` 要求 >=20 |
-| 测试 | 74 个 Vitest 测试（新增 21 个屏幕取词纯函数测试 + 4 个语料加载/管线测试 + 3 个云端 TTS 端点测试 + 7 个学习进度备份测试） |
+| 测试 | 76 个 Vitest 测试（新增 21 个屏幕取词纯函数测试 + 4 个语料加载/管线测试 + 3 个云端 TTS 端点测试 + 7 个学习进度备份测试 + 2 个笔顺数据测试） |
 | 构建 | `pnpm check` 全绿；Web 生产构建约 320 KB JS / 64 KB CSS |
 | 桌面版 | `apps/desktop`（Electron 40 + esbuild + PowerShell WinRT / macOS Vision） |
 | 版本检查 | 启动 3 秒后只读 GitHub 公共版本信息；可在“设置 → 版本”关闭；只提示链接，不自动更新 |

@@ -27,7 +27,7 @@ export function WordText({
             type="button"
             className={`word-char ${isSpeaking ? 'is-speaking' : ''}`}
             onClick={() => onCharClick(char, index)}
-            aria-label={`单独听「${char}」`}
+            aria-label={`看「${char}」的笔顺，听读音`}
           >
             {showPinyin ? <span className="word-char__pinyin">{card.pinyin[index] ?? ''}</span> : null}
             <span className="word-char__glyph">{char}</span>

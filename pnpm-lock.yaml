@@ -14,6 +14,9 @@ importers:
       esbuild:
         specifier: 0.25.9
         version: 0.25.9
+      hanzi-writer-data:
+        specifier: 2.0.1
+        version: 2.0.1
       playwright-core:
         specifier: 1.55.0
         version: 1.55.0
@@ -57,6 +60,9 @@ importers:
       '@ziban/core':
         specifier: workspace:*
         version: link:../../packages/core
+      hanzi-writer:
+        specifier: 3.7.3
+        version: 3.7.3
       react:
         specifier: 19.1.1
         version: 19.1.1
@@ -840,6 +846,12 @@ packages:
   graceful-fs@4.2.11:
     resolution: {integrity: sha512-RbJ5/jmFcNNCcDV5o9eTnBLJ/HszWV0P73bc+Ff4nS/rJj+YaS6IGyiOL0VoBYX+l1Wrl3k63h/KrH+nhJ0XvQ==}
 
+  hanzi-writer-data@2.0.1:
+    resolution: {integrity: sha512-nbQwM+MaryGoq7pBMIZLCd3lFq03nXuJuwku1+6UbjL58uU+9OULVcMkoNvNuJSoIV7f1bbPRfD4D/LQa5S7qg==}
+
+  hanzi-writer@3.7.3:
+    resolution: {integrity: sha512-fdOFrb1cXWL/pV/oplJkcdziCvjJzhhf+qoIBm5IpVGxPBZEu4eLB6ZG5RJDbKXyNbNlyx8oIpa3XrcUBcSXpg==}
+
   js-tokens@9.0.1:
     resolution: {integrity: sha512-mxa9E9ITFOt0ban3j6L5MpjwegGz6lBQmM1IJkWeBZGcMxto50+eWdjC/52xDbS2vy0k7vIMK0Fe2wfL9OQSpQ==}
 
@@ -1622,6 +1634,10 @@ snapshots:
     optional: true
 
   graceful-fs@4.2.11: {}
+
+  hanzi-writer-data@2.0.1: {}
+
+  hanzi-writer@3.7.3: {}
 
   js-tokens@9.0.1: {}
 

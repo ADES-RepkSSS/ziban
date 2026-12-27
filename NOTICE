@@ -17,3 +17,9 @@ Desktop screen lookup additionally uses operating-system frameworks:
 pinyin-pro (MIT) is bundled into the Electron main process for offline pinyin of
 arbitrary screen text. The Vision OCR helper source is original Ziban code under
 Apache-2.0; a compiled binary, if distributed, is built from that source.
+
+hanzi-writer (MIT) is bundled by the web app for optional stroke-order animation.
+Its character data is a trimmed subset of hanzi-writer-data (Make Me a Hanzi,
+originally extracted from Arphic Technology fonts), redistributed under the
+Arphic Public License. The subset, manifest, ARPHICPL.TXT and
+HANZI-WRITER-LICENSE.txt are in apps/web/public/stroke-data/.

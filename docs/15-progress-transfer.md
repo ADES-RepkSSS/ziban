@@ -87,7 +87,7 @@ apps/web/src/styles/settings.css           文本域与预览区样式
 
 ## 5. 验收清单
 
-- [x] `pnpm test`：74 个测试通过（新增 7 条进度备份测试）
+- [x] `pnpm test`：76 个测试通过（新增 7 条进度备份测试）
 - [x] `pnpm typecheck` / `pnpm check`：通过
 - [x] 网页端端到端：生成 → 复制（剪贴板内容一致）→ 清空 localStorage → 粘贴 → 检查 → 确认恢复 → 卡片/设置/会话/统计一致
 - [x] 网页端坏文本：缺开头/改字符/截断 → 拒绝，不覆盖当前进度

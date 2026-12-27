@@ -1,6 +1,6 @@
 # AGENTS.md — 给下一位 AI / 维护者
 
-> 最后更新：2026-11-01。项目当前 **v0.2.1 桌面取词完整版（Windows 实测 / macOS CI 编译识别通过、真机待验收）**，
+> 最后更新：2026-12-27。项目当前 **v0.2.1 桌面取词完整版（Windows 实测 / macOS CI 编译识别通过、真机待验收）**，
 > 已开源到 GitHub，Pages 演示站已上线。
 > 先读完这份，再按需要读 [docs/07-handoff.md](docs/07-handoff.md)（详细交接）。
 
@@ -16,6 +16,7 @@
 8. [docs/13-maintainer-policy.md](docs/13-maintainer-policy.md)：个人开发者内容边界；人工审校/老人测试不再是发布前置条件。
 9. [docs/14-card-char-frequency.md](docs/14-card-char-frequency.md)：词卡单字频率统计（生词 AI 选题辅助）。
 10. [docs/15-progress-transfer.md](docs/15-progress-transfer.md)：学习进度复制文本（备份/跨设备恢复；Web/桌面通用）。
+11. [docs/16-stroke-order.md](docs/16-stroke-order.md)：看笔顺（点汉字换图并自动读写字；点笔顺区域逐笔；Web/桌面通用）。
 
 ## 1. 项目一句话
 
@@ -31,8 +32,9 @@
 - 分支：`main`；远程：`origin` 已配置；Git Credential Manager 已能 push
 - 550 张卡 / 8 场景 / 552 张手绘 SVG（50 张基线 + 500 张扩量）
 - 2026-11-01 做过单字频率重排：删 28 张重复/低价值卡、换 3 张、补 28 张，**总数仍 550**；最高频字 17→10，1 次字 282→265。记录见 [work/char-audit/REBALANCE_REPORT.md](work/char-audit/REBALANCE_REPORT.md)。
-- 74 个单元测试；`pnpm check` 全绿（含语料硬 lint）
+- 76 个单元测试；`pnpm check` 全绿（含语料硬 lint）
 - 学习进度可导出为一整段 `ZIBAN-PROGRESS-1` 复制文本，粘贴后在另一台设备恢复；Web/桌面通用，不改 Electron 接口；见 [docs/15](docs/15-progress-transfer.md)
+- 看笔顺：点汉字把插图位置换成笔顺演示、自动读该字并完整播放；点笔顺区域一笔一笔看；不新增按钮/页面、不做跟着写；详见 [docs/16](docs/16-stroke-order.md)
 - 实验语料库第一批 293 条（7 个文件，全部 `source=auto-*`，**机器审校草稿，未人工审校**）；见 [corpus/RELEASE.md](corpus/RELEASE.md)
 - 可选**云端文本转语音**：设置里填 OpenAI 兼容 `/audio/speech` 或阿里云百炼 Qwen-TTS 的 API Key；默认关，打开后文字才发到用户选的服务，音频不落盘；见 [docs/12](docs/12-cloud-tts.md)
 - 桌面版 `apps/desktop`：Electron 40 + esbuild；Windows WinRT OCR 实测；macOS `screencapture` + Vision 待真机
@@ -47,9 +49,10 @@
 ```bash
 cd D:\haness_agent\help_old
 pnpm dev                 # http://127.0.0.1:4173
-pnpm check               # 内容门禁 + 语料 lint + tsc + 74 tests + build + GitHub 文件检查
+pnpm check               # 内容门禁 + 语料 lint + tsc + 76 tests + build + GitHub 文件检查
 pnpm content:validate
 pnpm cards:chars         # 词卡目标词单字频率（默认 550 张，按次数降序）
+pnpm stroke:build        # 按词卡目标字裁剪本地笔顺数据 + manifest（dev/build 已自动执行）
 pnpm corpus:validate path/to/corpus.json  # 外部语料库格式检查
 pnpm corpus:lint         # 语料硬 lint（corpus/release/*.json）
 pnpm corpus:review       # 合并评审记录 → corpus/workbench/<batch>/review.jsonl
@@ -110,10 +113,10 @@ apps/desktop/
   fixtures/ocr-sample.png 跨平台 OCR 测试图
 packages/core/           纯函数：types、schedule、text、plainLanguage、screen、desktop（+ tests）
 content/                 level1.yaml、level2.yaml（500 张扩量）、552 SVG、charset、README
-scripts/                 content build/validate、card-char-frequency、screenshot、corpus lint/review/build/metrics
+scripts/                 content build/validate、build-stroke-data、card-char-frequency、screenshot、corpus lint/review/build/metrics
 corpus/                  实验语料（release/ 运行时 JSON、workbench/ 审计、chars/ 用字表）
 tools/                   图片生成、GitHub 素材、检查脚本
-docs/                    00–15 设计/交接文档（08 = 屏幕取词，09 = 部署与使用，10 = 语料库格式，11 = 第一批语料复盘，12 = 云端 TTS，13 = 个人开发者内容边界，14 = 词卡单字频率，15 = 学习进度迁移）
+docs/                    00–16 设计/交接文档（08 = 屏幕取词，09 = 部署与使用，10 = 语料库格式，11 = 第一批语料复盘，12 = 云端 TTS，13 = 个人开发者内容边界，14 = 词卡单字频率，15 = 学习进度迁移，16 = 看笔顺）
 .github/                 CI、Pages、Dependabot、issue/PR 模板
 ```
 
@@ -125,6 +128,7 @@ docs/                    00–15 设计/交接文档（08 = 屏幕取词，09 = 
 - **内容生成**：`content/cards/level*.yaml` → `scripts/build-content.mjs` → `apps/web/src/content/cards.generated.json`。不要手改生成 JSON；`imageUrl`/`order` 是构建注入字段。
 - **路由**：`apps/web/src/app/router.ts` 用 hash，不用 BrowserRouter；为了 GitHub Pages 子路径与 Electron 自定义协议。
 - **进度**：只写 `localStorage` key `ziban.progress.v1`；旧数据由 `normalizeProgress()` 兜底。
+- **看笔顺**：`apps/web/src/features/learn/StrokeMedia.tsx`。点汉字 → 原插图位置换成 `hanzi-writer` 区域、自动 `playChar` 读字、完整播放一次；点笔顺区域 → 逐笔；切卡/换字会复位；不新增按钮、页面、练习记录。笔顺数据由 `pnpm stroke:build` 按目标字裁剪到 `apps/web/public/stroke-data/`，缺失会构建失败。
 - **进度迁移**：`packages/core/src/progressBackup.ts` 的 `ZIBAN-PROGRESS-1.<校验>.<base64url>` 是网页/桌面共用的纯文本备份；不依赖 Electron API，校验失败不得覆盖，恢复前必须显示摘要并确认。
 - **能力层**：平台判断只能在 `apps/web/src/capabilities/`；UI 不直接碰系统 API。桌面版同理，平台判断只在 `apps/desktop/electron/capabilities/`。
 - **屏幕取词**：不做全屏录制/框选。`hover.ts` 光标停稳 380ms 才截自适应小区域（工作区宽约 26%，260–420 DIP）；OCR 后立即删图；小窗 `setContentProtection`；不要把轮询间隔改到 100ms 以下。
@@ -153,6 +157,7 @@ docs/                    00–15 设计/交接文档（08 = 屏幕取词，09 = 
 - **macOS Vision helper 需要 Xcode CLI Tools**：首次运行 `xcrun swiftc` 编译；发布前要预编译 universal 二进制，见 docs/08。
 - **屏幕截图不落盘**：临时 PNG 在 OCR 后立即删除；不要为了调试保留历史帧。
 - **小窗高度**：带风险提示约 400×517 DIP；800×600 屏会内部滚动，尚未做真人测试；个人开发者不把它作为发布阻塞项。
+- **hanzi-writer 的 SVG 没有 viewBox**：直接 CSS 缩到手机宽度会偏移/裁切；`StrokeMedia.tsx` 必须保留 `viewBox="0 0 400 400"`、`preserveAspectRatio` 和重建 SVG 时的 `MutationObserver`。
 
 ## 8. 下一步优先级
 
