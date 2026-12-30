@@ -112,7 +112,10 @@ export function validateWebCloudTtsEndpoint(endpoint: string): string | null {
   if (url.protocol === 'https:') return null;
   if (
     url.protocol === 'http:' &&
-    (url.hostname === '127.0.0.1' || url.hostname === 'localhost' || url.hostname === '::1')
+    (url.hostname === '127.0.0.1' ||
+      url.hostname === 'localhost' ||
+      url.hostname === '::1' ||
+      url.hostname === '[::1]')
   ) {
     return null;
   }
@@ -140,7 +143,9 @@ function httpsAudioUrl(url: string): string {
     if (
       parsed.protocol === 'http:' &&
       parsed.hostname !== '127.0.0.1' &&
-      parsed.hostname !== 'localhost'
+      parsed.hostname !== 'localhost' &&
+      parsed.hostname !== '::1' &&
+      parsed.hostname !== '[::1]'
     ) {
       parsed.protocol = 'https:';
     }
