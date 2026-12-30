@@ -10,10 +10,9 @@
  */
 
 import {
-  assessRisk,
+  assessScreenRisk,
   emptyKnowledge,
   makeKnowledge,
-  medicalCaution,
   mergeKnowledge,
   type LookupTarget,
   type RiskNote,
@@ -36,15 +35,6 @@ export interface KnowledgeResult extends LocalLookupResult {
   /** 给老人看的补充说明；不要用“失败/错误”。 */
   warning: string | null;
 }
-
-/**
- * OCR 错字可能让整行风险正则漏掉“告诉/转账”等关键词；目标词本身是敏感词时
- * 给一条保守提醒，宁可多提醒一次，也不让老人直接照着屏幕操作。
- */
-const SENSITIVE_TARGETS = new Set([
-  '验证码', '密码', '转账', '汇款', '中奖', '免费', '挂断', '银行', '警察',
-  '社保', '医保', '付款', '支付', '收款', '余额', '冻结', '链接', '二维码',
-]);
 
 export interface KnowledgeServiceOptions {
   lexicon: LocalLexicon;
@@ -130,14 +120,7 @@ export class KnowledgeService {
       });
     }
 
-    let risk = assessRisk(target.lineText) ?? medicalCaution(target.lineText);
-    if (!risk && SENSITIVE_TARGETS.has(target.text)) {
-      risk = {
-        level: 'caution',
-        title: '拿不准就问家里人',
-        advice: '这个词和钱、证件或验证码有关。先别急着按，问一下家里人。',
-      };
-    }
+    const risk = assessScreenRisk(target.text, target.lineText);
     return {
       knowledge,
       risk,

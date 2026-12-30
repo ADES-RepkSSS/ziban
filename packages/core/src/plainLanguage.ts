@@ -131,11 +131,41 @@ export interface RiskNote {
 const RISK_PATTERNS: RegExp[] = [
   /点击(一下)?(链接|网址)/,
   /(安全账户|公检法|中奖|免费领|冻结账户)/,
+  /(账户|银行卡|卡).{0,6}冻结|冻结.{0,6}(账户|银行卡|卡)/,
   /(转账|汇款)/,
-  /(验证码|密码).{0,8}(给别人|告诉|发给)/,
-  /(输入|告诉|发给).{0,6}(密码|验证码)/,
+  /(验证码|密码).{0,8}(给别人|告诉|告.|发给|发来|提供|报给|说给|泄露|不要给|别给)/,
+  /(输入|告诉|告.|发给|发来|提供|报给|泄露).{0,6}(密码|验证码)/,
   /https?:\/\/|www\./i,
 ];
+
+/** 把验证码/密码交给他人的表达（兼容 OCR 单字误识，如“告诉”→“告讣”）。 */
+const SECRET_SHARING_PATTERN =
+  /(验证码|密码).{0,8}(给别人|告诉|告.|发给|发来|提供|报给|说给|泄露|不要给|别给)|(告诉|告.|发给|发来|提供|报给|泄露).{0,6}(密码|验证码)/;
+
+const HIGH_RISK_TARGETS = new Set([
+  '验证码',
+  '密码',
+  '转账',
+  '汇款',
+  '安全账户',
+  '冻结',
+  '冻结账户',
+]);
+
+const SENSITIVE_SCREEN_TARGETS = new Set([
+  '验证码', '密码', '转账', '汇款', '中奖', '免费', '挂断', '银行', '警察',
+  '社保', '医保', '付款', '支付', '收款', '余额', '冻结', '冻结账户', '安全账户',
+  '链接', '二维码',
+]);
+
+const SCREEN_ACTION_CUES =
+  /(别人|他人|客服|链接|网址|点击|中奖|冻结|安全账户|公检法|告.|发给|发来|提供|报给|泄露|不要|切勿|别给)/;
+
+const DANGER_NOTE: RiskNote = {
+  level: 'danger',
+  title: '先别急着按',
+  advice: '这句话里提到了钱、验证码或链接，可能是骗人的。先问家里人，或者打一一零。',
+};
 
 /**
  * 给屏幕文字做一道很轻的安全提示。
@@ -146,18 +176,18 @@ export function assessRisk(text: string): RiskNote | null {
   const hits = RISK_PATTERNS.filter((pattern) => pattern.test(text)).length;
   if (hits === 0) return null;
 
-  if (hits >= 2 || (hasMoneyOrAccount && /(链接|中奖|冻结|安全账户|公检法)/.test(text))) {
-    return {
-      level: 'danger',
-      title: '先别急着按',
-      advice: '这句话里提到了钱、验证码或链接，可能是骗人的。先问家里人，或者打一一零。',
-    };
+  if (
+    hits >= 2 ||
+    SECRET_SHARING_PATTERN.test(text) ||
+    (hasMoneyOrAccount && /(链接|中奖|冻结|安全账户|公检法)/.test(text))
+  ) {
+    return DANGER_NOTE;
   }
 
   return {
     level: 'caution',
     title: '看清楚再按',
-    advice: '这句话里提到了转账或者密码。拿不准的时候，先不要按。',
+    advice: '这句话里提到了钱、验证码、密码或链接。拿不准的时候，先不要按。',
   };
 }
 
@@ -170,6 +200,31 @@ export function medicalCaution(text: string): RiskNote | null {
     title: '吃药要问医生',
     advice: '药怎么吃，要听医生的。不要照着屏幕上的字自己加量。',
   };
+}
+
+/**
+ * 屏幕取词双通道风险判断（目标词 + 所在行文本）。
+ * OCR 偶发单字识别错误时，单看整行可能漏判；结合光标下的敏感词可及时升级或兜底提醒。
+ */
+export function assessScreenRisk(targetWord: string, lineText: string): RiskNote | null {
+  const lineRisk = assessRisk(lineText) ?? medicalCaution(lineText);
+  if (lineRisk?.level === 'danger') return lineRisk;
+
+  if (HIGH_RISK_TARGETS.has(targetWord) && SCREEN_ACTION_CUES.test(lineText)) {
+    return DANGER_NOTE;
+  }
+
+  if (lineRisk) return lineRisk;
+
+  if (SENSITIVE_SCREEN_TARGETS.has(targetWord)) {
+    return {
+      level: 'caution',
+      title: '拿不准就问家里人',
+      advice: '这个词和钱、证件或验证码有关。先别急着按，问一下家里人。',
+    };
+  }
+
+  return null;
 }
 
 /** 一段文字里所有能解释的词；用于“挑出难词”。 */
