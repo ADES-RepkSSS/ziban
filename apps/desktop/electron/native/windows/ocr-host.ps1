@@ -390,6 +390,7 @@ try {
         $code = 'CAPTURE_FAILED'
         $message = $_.Exception.Message
         if ($message -like 'NO_ZH_OCR*') { $code = 'NO_ZH_OCR' }
+        elseif ($message -like 'SCREEN_LOCKED*') { $code = 'SCREEN_LOCKED' }
         elseif ($message -like 'OCR_FAILED*') { $code = 'OCR_FAILED' }
         Write-JsonLine ([ordered]@{
           id = $id
