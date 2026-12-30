@@ -58,6 +58,7 @@ struct Request: Codable {
 
 struct Response: Codable {
     let id: String
+    let ready: Bool?
     let ok: Bool
     let engine: String?
     let width: Int
@@ -178,6 +179,7 @@ func recognize(path: String, languages: [String]) throws -> (width: Int, height:
 if #available(macOS 11.0, *) {
     let ready = Response(
         id: "ready",
+        ready: true,
         ok: true,
         engine: "apple-vision",
         width: 0,
@@ -190,6 +192,7 @@ if #available(macOS 11.0, *) {
 } else {
     let ready = Response(
         id: "ready",
+        ready: true,
         ok: false,
         engine: "apple-vision",
         width: 0,
@@ -218,7 +221,7 @@ while let line = readLine(strippingNewline: true) {
             exit(0)
         case "ping":
             emit(Response(
-                id: requestId, ok: true, engine: "apple-vision",
+                id: requestId, ready: nil, ok: true, engine: "apple-vision",
                 width: 0, height: 0, ocrMs: 0, lines: [], error: nil
             ))
         case "ocr-file":
@@ -228,7 +231,7 @@ while let line = readLine(strippingNewline: true) {
             let result = try recognize(path: path, languages: request.languages ?? [])
             let elapsed = Int((DispatchTime.now().uptimeNanoseconds - started.uptimeNanoseconds) / 1_000_000)
             emit(Response(
-                id: requestId, ok: true, engine: "apple-vision",
+                id: requestId, ready: nil, ok: true, engine: "apple-vision",
                 width: result.width, height: result.height, ocrMs: elapsed,
                 lines: result.lines, error: nil
             ))
@@ -244,7 +247,7 @@ while let line = readLine(strippingNewline: true) {
             message = error.localizedDescription
         }
         emit(Response(
-            id: requestId, ok: false, engine: "apple-vision",
+            id: requestId, ready: nil, ok: false, engine: "apple-vision",
             width: 0, height: 0, ocrMs: elapsed, lines: [],
             error: message
         ))
