@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   assessRisk,
+  assessScreenRisk,
   collectTerms,
   explainSentence,
   findTerms,
@@ -58,5 +59,25 @@ describe('risk notes', () => {
     const note = medicalCaution('这个药一次吃三片，一天吃两次。');
     expect(note?.title).toBe('吃药要问医生');
     expect(note?.advice).toContain('听医生的');
+  });
+
+  it('catches OCR-typo verification code sharing and separated freeze wording', () => {
+    const ocrTypo = assessRisk('请把验证码告讣别人');
+    expect(ocrTypo?.level).toBe('danger');
+
+    const separatedFreeze = assessRisk('您的账户已被冻结，请尽快处理。');
+    expect(separatedFreeze?.level).toBe('danger');
+
+    const lottery = assessRisk('恭喜中奖啦');
+    expect(lottery?.level).toBe('caution');
+    expect(lottery?.advice).not.toContain('转账或者密码');
+  });
+
+  it('combines target word and line text for screen lookup risk detection', () => {
+    expect(assessScreenRisk('验证码', '请把验证码告讣别人')?.level).toBe('danger');
+    expect(assessScreenRisk('别人', '请把验证码告讣别人')?.level).toBe('danger');
+    expect(assessScreenRisk('验证码', '短信验证码 839201 切勿泄露')?.level).toBe('danger');
+    expect(assessScreenRisk('银行', '今天去银行办业务')?.level).toBe('caution');
+    expect(assessScreenRisk('血压', '本周六上午九点在社区活动中心量血压。')).toBeNull();
   });
 });

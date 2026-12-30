@@ -470,19 +470,39 @@ const chineseWordSegmenter: WordSegmenterLike | null = (() => {
 
 function intlWordAt(
   text: string,
-  index: number,
+  chars: string[],
+  charIndex: number,
 ): { start: number; end: number; text: string } | null {
   if (!chineseWordSegmenter) return null;
+  if (charIndex < 0 || charIndex >= chars.length) return null;
+
+  // Intl.Segmenter 的 index 是 UTF-16 偏移；含 emoji 等代理对字符时与 code point 下标不同，
+  // 因此建立 code point ↔ UTF-16 映射，保证返回区间与 line.chars 一一对应。
+  const cpToUtf16 = new Array<number>(chars.length + 1);
+  const utf16ToCp = new Map<number, number>();
+  let utf16 = 0;
+  for (let i = 0; i < chars.length; i += 1) {
+    cpToUtf16[i] = utf16;
+    utf16ToCp.set(utf16, i);
+    utf16 += chars[i]!.length;
+  }
+  cpToUtf16[chars.length] = utf16;
+  utf16ToCp.set(utf16, chars.length);
+
+  const targetUtf16 = cpToUtf16[charIndex]!;
   try {
     for (const part of chineseWordSegmenter.segment(text)) {
-      const start = part.index;
-      const end = start + part.segment.length;
-      if (index < start) break;
-      if (index < start || index >= end) continue;
+      const utf16Start = part.index;
+      const utf16End = utf16Start + part.segment.length;
+      if (targetUtf16 < utf16Start) break;
+      if (targetUtf16 < utf16Start || targetUtf16 >= utf16End) continue;
       if (part.isWordLike === false) return null;
-      const chars = Array.from(part.segment);
-      if (chars.length < 2 || chars.length > 8) return null;
-      if (!chars.every((char) => isCjk(char))) return null;
+      const segChars = Array.from(part.segment);
+      if (segChars.length < 2 || segChars.length > 8) return null;
+      if (!segChars.every((char) => isCjk(char))) return null;
+      const start = utf16ToCp.get(utf16Start);
+      const end = utf16ToCp.get(utf16End);
+      if (start === undefined || end === undefined) return null;
       return { start, end, text: part.segment };
     }
   } catch {
@@ -491,16 +511,16 @@ function intlWordAt(
   return null;
 }
 
-function isCjkAt(text: string, index: number): boolean {
-  const char = text[index];
+function isCjkAt(chars: string[], index: number): boolean {
+  const char = chars[index];
   return Boolean(char && isCjk(char));
 }
 
-function expandLatin(text: string, index: number): { start: number; end: number } {
+function expandLatin(chars: string[], index: number): { start: number; end: number } {
   let start = index;
   let end = index + 1;
-  while (start > 0 && LATIN_WORD_RE.test(text[start - 1] ?? '')) start -= 1;
-  while (end < text.length && LATIN_WORD_RE.test(text[end] ?? '')) end += 1;
+  while (start > 0 && LATIN_WORD_RE.test(chars[start - 1] ?? '')) start -= 1;
+  while (end < chars.length && LATIN_WORD_RE.test(chars[end] ?? '')) end += 1;
   return { start, end };
 }
 
@@ -513,6 +533,7 @@ function expandLatin(text: string, index: number): { start: number; end: number 
  * 3. 单字兜底（确实没有词边界时才只取一个字）。
  *
  * 这样光标停在“暖”上会查“暖和”，而不是只念“暖”；停在“码”上会查“验证码”。
+ * charIndex 与返回值 start/end 均为 Unicode code point 下标，与 OcrLine.chars 一致。
  */
 export function expandWordAt(
   lineText: string,
@@ -520,13 +541,14 @@ export function expandWordAt(
   lexicon: LexiconLike,
   maxWordLength = 4,
 ): { text: string; kind: LookupKind; start: number; end: number } {
-  const char = lineText[charIndex];
+  const chars = Array.from(lineText);
+  const char = chars[charIndex];
   if (!char) return { text: '', kind: 'char', start: charIndex, end: charIndex };
 
   if (isLatinLetter(char)) {
-    const span = expandLatin(lineText, charIndex);
+    const span = expandLatin(chars, charIndex);
     return {
-      text: lineText.slice(span.start, span.end),
+      text: chars.slice(span.start, span.end).join(''),
       kind: 'latin',
       start: span.start,
       end: span.end,
@@ -541,18 +563,18 @@ export function expandWordAt(
   const maxLength = Math.max(2, Math.min(8, Math.floor(maxWordLength)));
   for (let length = maxLength; length >= 2; length -= 1) {
     const earliest = Math.max(0, charIndex - length + 1);
-    const latest = Math.min(charIndex, lineText.length - length);
+    const latest = Math.min(charIndex, chars.length - length);
     for (let start = earliest; start <= latest; start += 1) {
       const end = start + length;
       let allCjk = true;
       for (let cursor = start; cursor < end; cursor += 1) {
-        if (!isCjkAt(lineText, cursor)) {
+        if (!isCjkAt(chars, cursor)) {
           allCjk = false;
           break;
         }
       }
       if (!allCjk) continue;
-      const word = lineText.slice(start, end);
+      const word = chars.slice(start, end).join('');
       if (!lexicon.has(word)) continue;
       // 同一长度下，优先选择离光标更近的词（词中心距离最小）。
       const center = (start + end - 1) / 2;
@@ -566,13 +588,17 @@ export function expandWordAt(
 
   // 词表没命中（或只命中一个更短的词）时，用系统分词拿整词。
   // 例：“今天很暖和” → “暖和”；“医院挂号” → 词表已命中“挂号”，不再拆。
-  const segmented = intlWordAt(lineText, charIndex);
-  if (segmented && (!best || segmented.text.length > best.end - best.start)) {
-    best = { start: segmented.start, end: segmented.end, length: segmented.text.length };
+  const segmented = intlWordAt(lineText, chars, charIndex);
+  if (segmented && (!best || segmented.end - segmented.start > best.end - best.start)) {
+    best = {
+      start: segmented.start,
+      end: segmented.end,
+      length: segmented.end - segmented.start,
+    };
   }
 
   if (best) {
-    const word = lineText.slice(best.start, best.end);
+    const word = chars.slice(best.start, best.end).join('');
     if (IGNORED_WORDS.has(word) && !lexicon.has(word)) {
       return { text: '', kind: 'char', start: charIndex, end: charIndex + 1 };
     }
@@ -717,10 +743,35 @@ export function mergeKnowledge(
   const definition = take(base.definition, extra.definition);
   const example = take(base.example, extra.example);
 
+  const changed =
+    pinyin !== base.pinyin || definition !== base.definition || example !== base.example;
+  if (!changed) {
+    return { ...base };
+  }
+
+  const baseUsed =
+    (base.pinyin !== null && pinyin === base.pinyin) ||
+    (base.definition !== null && definition === base.definition) ||
+    (base.example !== null && example === base.example);
+
+  // 原知识没有任何可用字段（或仅为“还不知道/还不能讲/本机拼音”占位）时，直接采用 extra 来源。
+  if (!baseUsed || base.source === 'none') {
+    return {
+      word: base.word,
+      pinyin,
+      definition,
+      example,
+      source: extra.source,
+      sourceLabel: extra.sourceLabel,
+      generated: extra.generated,
+      confidence: extra.confidence,
+      updatedAt: Math.max(base.updatedAt, extra.updatedAt),
+    };
+  }
+
   const sameSource = base.source === extra.source;
   const source: KnowledgeSource = sameSource ? base.source : 'mixed';
   const labels = Array.from(new Set([base.sourceLabel, extra.sourceLabel].filter(Boolean)));
-  const changed = pinyin !== base.pinyin || definition !== base.definition || example !== base.example;
 
   return {
     word: base.word,
@@ -732,7 +783,7 @@ export function mergeKnowledge(
     generated: base.generated || extra.generated,
     // 只要这次合并用到了 extra 的字段，就采用 extra 的置信度；
     // 否则保持 base，避免“补了个例句”把整条知识的可信度改掉。
-    confidence: changed ? extra.confidence : base.confidence,
+    confidence: extra.confidence,
     updatedAt: Math.max(base.updatedAt, extra.updatedAt),
   };
 }

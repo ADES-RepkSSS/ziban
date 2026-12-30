@@ -160,6 +160,27 @@ describe('cursor lookup', () => {
     expect(target).not.toBeNull();
     expect(contextForModel(target!, 8)).toHaveLength(8);
   });
+
+  it('aligns code-point indices after emoji for lexicon, segmenter, and Latin words', () => {
+    const emojiLexicon = normalizeOcrPage(pageWithText('👍请输入验证码'));
+    const target1 = lookupAtPoint(emojiLexicon, centerOf('👍请输入验证码', 4), lexicon);
+    expect(target1?.text).toBe('验证码');
+    expect(target1?.kind).toBe('word');
+    expect(target1?.charIndex).toBe(4);
+    expect(target1?.charRect).toEqual(emojiLexicon.lines[0]!.chars[4]!.rect);
+
+    const emojiSegmenter = normalizeOcrPage(pageWithText('😀😀今天很暖和'));
+    const target2 = lookupAtPoint(emojiSegmenter, centerOf('😀😀今天很暖和', 5), lexicon);
+    expect(target2?.text).toBe('暖和');
+    expect(target2?.kind).toBe('word');
+    expect(target2?.charIndex).toBe(5);
+
+    const emojiLatin = normalizeOcrPage(pageWithText('📢Password'));
+    const target3 = lookupAtPoint(emojiLatin, centerOf('📢Password', 3), lexicon);
+    expect(target3?.text).toBe('Password');
+    expect(target3?.kind).toBe('latin');
+    expect(target3?.charIndex).toBe(1);
+  });
 });
 
 describe('region math', () => {
@@ -252,6 +273,55 @@ describe('knowledge merging', () => {
     const merged = mergeKnowledge(local, empty);
     expect(merged.definition).toBe('办事的柜台。');
     expect(merged.generated).toBe(false);
+    expect(merged.source).toBe('glossary');
+    expect(merged.sourceLabel).toBe('本机词表');
+  });
+
+  it('keeps a complete local card unpolluted when merging an auto-reviewed corpus entry', () => {
+    const card = makeKnowledge('取款', {
+      pinyin: 'qǔ kuǎn',
+      definition: '从银行把自己的钱拿出来。',
+      example: '我到银行窗口取款。',
+      source: 'card',
+      sourceLabel: '本机字卡',
+      generated: false,
+      confidence: 'high',
+    });
+    const autoCorpus = makeKnowledge('取款', {
+      pinyin: null,
+      definition: '从银行卡里拿钱。',
+      example: '在机器上取款。',
+      source: 'corpus',
+      sourceLabel: '机器审校 · 银行办事词表',
+      generated: true,
+      confidence: 'medium',
+    });
+    const merged = mergeKnowledge(card, autoCorpus);
+    expect(merged.source).toBe('card');
+    expect(merged.sourceLabel).toBe('本机字卡');
+    expect(merged.generated).toBe(false);
+    expect(merged.confidence).toBe('high');
+  });
+
+  it('does not prepend placeholder none labels when LLM fills an unknown word', () => {
+    const none = makeKnowledge('Settings', {
+      pinyin: null,
+      source: 'none',
+      sourceLabel: '还不能讲',
+      confidence: 'low',
+    });
+    const llm = makeKnowledge('Settings', {
+      definition: '调声音、字体大小的地方。',
+      example: '点开这里改字大小。',
+      source: 'llm',
+      sourceLabel: '电脑生成',
+      generated: true,
+      confidence: 'medium',
+    });
+    const merged = mergeKnowledge(none, llm);
+    expect(merged.source).toBe('llm');
+    expect(merged.sourceLabel).toBe('电脑生成');
+    expect(merged.generated).toBe(true);
   });
 });
 
