@@ -40,6 +40,15 @@ export function qwenSpeechEndpoint(endpoint: string): string {
   return `${base}/api/v1/services/aigc/multimodal-generation/generation`;
 }
 
+export function isLoopbackHost(hostname: string): boolean {
+  return (
+    hostname === '127.0.0.1' ||
+    hostname === 'localhost' ||
+    hostname === '::1' ||
+    hostname === '[::1]'
+  );
+}
+
 export function validateSpeechEndpoint(endpoint: string): string | null {
   if (!endpoint.trim()) return '请先填写云端语音的网址。';
   let url: URL;
@@ -55,13 +64,44 @@ export function validateSpeechEndpoint(endpoint: string): string | null {
     return '网址里不要带 ? 或 # 后面的参数。';
   }
   if (url.protocol === 'https:') return null;
-  if (
-    url.protocol === 'http:' &&
-    (url.hostname === '127.0.0.1' || url.hostname === 'localhost' || url.hostname === '::1')
-  ) {
+  if (url.protocol === 'http:' && isLoopbackHost(url.hostname)) {
     return null;
   }
   return '为了安全，云端语音只接受 https 网址；本机模型可以用 http://127.0.0.1。';
+}
+
+/**
+ * 校验千问返回的音频下载链接：
+ * - 只允许 http/https，禁止内嵌账号密码或元数据地址（169.254.* / 0.0.0.0）；
+ * - 只有用户主动配置了本机服务时才允许回环地址，防止远端响应把请求导回本机；
+ * - 非本机的 http 签名地址升级为 https，与网页版保持一致。
+ */
+export function resolveQwenAudioUrl(rawUrl: string, configuredEndpoint: string): string | null {
+  let audioUrl: URL;
+  try {
+    audioUrl = new URL(rawUrl.trim());
+  } catch {
+    return null;
+  }
+  if (audioUrl.protocol !== 'https:' && audioUrl.protocol !== 'http:') return null;
+  if (audioUrl.username || audioUrl.password) return null;
+  const host = audioUrl.hostname.toLowerCase();
+  if (host === '0.0.0.0' || host.startsWith('169.254.')) return null;
+
+  let endpointIsLoopback = false;
+  try {
+    endpointIsLoopback = isLoopbackHost(new URL(configuredEndpoint.trim()).hostname.toLowerCase());
+  } catch {
+    endpointIsLoopback = false;
+  }
+
+  if (isLoopbackHost(host)) {
+    return endpointIsLoopback ? audioUrl.toString() : null;
+  }
+  if (audioUrl.protocol === 'http:') {
+    audioUrl.protocol = 'https:';
+  }
+  return audioUrl.toString();
 }
 
 export async function synthesizeCloudSpeech(
@@ -262,25 +302,38 @@ async function synthesizeQwenSpeech(
     return { ok: false, audio: null, mimeType: null, message: '千问没有返回音频地址。' };
   }
 
+  const safeAudioUrl = resolveQwenAudioUrl(audio.url, config.endpoint);
+  if (!safeAudioUrl) {
+    return { ok: false, audio: null, mimeType: null, message: '千问返回的音频地址不安全，已跳过。' };
+  }
+
   let audioResponse: Response;
   try {
-    audioResponse = await fetch(audio.url, {
+    audioResponse = await fetch(safeAudioUrl, {
       redirect: 'error',
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
   } catch {
-    return { ok: false, audio: null, mimeType: null, message: '千问音频下载失败，再试一次。' };
+    return { ok: false, audio: null, mimeType: null, message: '千问音频没下载下来，再试一次。' };
   }
   if (!audioResponse.ok) {
     return {
       ok: false,
       audio: null,
       mimeType: null,
-      message: `千问音频下载失败（HTTP ${audioResponse.status}）。`,
+      message: `千问音频没下载下来（HTTP ${audioResponse.status}）。`,
     };
   }
   const mimeType = (audioResponse.headers.get('content-type') ?? 'audio/wav').split(';')[0] ?? 'audio/wav';
-  const buffer = await audioResponse.arrayBuffer();
+  if (!mimeType.startsWith('audio/') && mimeType !== 'application/octet-stream') {
+    return { ok: false, audio: null, mimeType: null, message: '千问返回的不是语音。检查模型名和接口。' };
+  }
+  let buffer: ArrayBuffer;
+  try {
+    buffer = await audioResponse.arrayBuffer();
+  } catch {
+    return { ok: false, audio: null, mimeType: null, message: '千问音频没有传完，再试一次。' };
+  }
   if (buffer.byteLength === 0) {
     return { ok: false, audio: null, mimeType: null, message: '千问音频是空的。' };
   }
@@ -290,7 +343,7 @@ async function synthesizeQwenSpeech(
   return {
     ok: true,
     audio: new Uint8Array(buffer),
-    mimeType,
+    mimeType: mimeType === 'application/octet-stream' ? 'audio/wav' : mimeType,
     message: null,
   };
 }
