@@ -45,7 +45,7 @@ export function ProgressTransferSection() {
       setCopyNotice('进度文本生成好了。点“复制进度文本”，再粘贴到微信、备忘录或邮件里。');
     } catch {
       setExported(null);
-      setCopyNotice('生成失败了；刷新页面后再试一次。');
+      setCopyNotice('这次没生成出来；刷新页面后再试一次。');
     }
   };
 

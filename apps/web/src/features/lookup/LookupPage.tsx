@@ -31,7 +31,6 @@ export function LookupPage() {
   const [status, setStatus] = useState<DesktopScreenStatus | null>(null);
   const [config, setConfig] = useState<DesktopPublicConfig | null>(null);
   const [retrying, setRetrying] = useState(false);
-  const [speechHint, setSpeechHint] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const spokenRequest = useRef<number>(-1);
   const resizeFrame = useRef<number | null>(null);
@@ -58,10 +57,6 @@ export function LookupPage() {
   }, [bridge]);
 
   useEffect(() => () => stop(), [stop]);
-
-  useEffect(() => {
-    setSpeechHint(null);
-  }, [payload?.requestId]);
 
   // 内容高度变化时通知主进程；小窗只长到够用，不占大半个屏幕。
   useLayoutEffect(() => {
@@ -93,13 +88,14 @@ export function LookupPage() {
       return;
     }
     if (spokenRequest.current === payload.requestId) return;
-    spokenRequest.current = payload.requestId;
+    const requestId = payload.requestId;
     const word = payload.target.text;
     const definition = payload.knowledge?.definition;
     const timer = window.setTimeout(() => {
+      spokenRequest.current = requestId;
       speak({
         text: definition ? `${word}。${definition}` : word,
-        segmentId: `lookup-auto-${payload.requestId}`,
+        segmentId: `lookup-auto-${requestId}`,
         rate,
       });
     }, 260);
@@ -115,15 +111,7 @@ export function LookupPage() {
     ]
       .map((part) => part.trim().replace(/[。！？!?；;]+$/u, ''))
       .filter(Boolean);
-    setSpeechHint(null);
     speak({ text: parts.join('。'), segmentId: `lookup-all-${payload.requestId}`, rate });
-    // 如果系统语音被挂起/没有声音，给一个能看见的提示，而不是“点了没反应”。
-    window.setTimeout(() => {
-      const synth = window.speechSynthesis;
-      if (synth && !synth.speaking && !synth.pending) {
-        setSpeechHint('这次没念出来，再点一下。');
-      }
-    }, 1200);
   }, [payload, speak, rate]);
 
   const speakExample = useCallback(() => {
@@ -355,12 +343,6 @@ export function LookupPage() {
             {speechError ? (
               <p className="lookup-note lookup-note--warn" role="status">
                 {speechError}
-              </p>
-            ) : null}
-
-            {speechHint ? (
-              <p className="lookup-note lookup-note--warn" role="status">
-                {speechHint}
               </p>
             ) : null}
 

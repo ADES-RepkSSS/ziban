@@ -93,7 +93,10 @@ export function validateEndpoint(value: string): { ok: boolean; message: string 
   if (url.protocol === 'https:') return { ok: true, message: '' };
   if (
     url.protocol === 'http:' &&
-    (url.hostname === '127.0.0.1' || url.hostname === 'localhost' || url.hostname === '::1')
+    (url.hostname === '127.0.0.1' ||
+      url.hostname === 'localhost' ||
+      url.hostname === '::1' ||
+      url.hostname === '[::1]')
   ) {
     return { ok: true, message: '' };
   }

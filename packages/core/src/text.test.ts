@@ -45,13 +45,26 @@ describe('highlight timeline', () => {
 });
 
 describe('voice selection', () => {
-  it('prefers an offline Mandarin voice', () => {
+  it('prefers an offline Mandarin voice over online preferred names', () => {
     const voice = pickChineseVoice([
       { name: 'English', lang: 'en-US' },
       { name: 'Microsoft Xiaoxiao Online', lang: 'zh-CN', localService: false },
       { name: 'Microsoft Huihui', lang: 'zh-CN', localService: true },
     ]);
     expect(voice?.name).toBe('Microsoft Huihui');
+
+    const macVoice = pickChineseVoice([
+      { name: 'Microsoft Xiaoxiao Online', lang: 'zh-CN', localService: false },
+      { name: 'Ting-Ting', lang: 'zh-CN', localService: true },
+      { name: 'Eddy (Chinese (China mainland))', lang: 'zh-CN', localService: true },
+    ]);
+    expect(macVoice?.name).toBe('Ting-Ting');
+
+    const offlineFallback = pickChineseVoice([
+      { name: 'Google 普通话（中国大陆）', lang: 'zh-CN', localService: false },
+      { name: 'Mei-Jia', lang: 'zh-TW', localService: true },
+    ]);
+    expect(offlineFallback?.name).toBe('Mei-Jia');
   });
 
   it('falls back to any Chinese voice, and null when none', () => {

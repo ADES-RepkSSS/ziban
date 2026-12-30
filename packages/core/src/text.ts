@@ -150,12 +150,15 @@ export function pickChineseVoice<T extends VoiceLike>(voices: T[]): T | null {
     if (!lang.startsWith('zh')) continue;
 
     let score = 100;
+    // 本机离线语音绝对优先于在线语音，守住“默认不联网”原则。
+    if (voice.localService) score += 200;
     if (lang.startsWith('zh-cn') || lang === 'zh') score += 20;
-    if (voice.localService) score += 25;
     if (voice.default) score += 5;
 
-    const lowerName = voice.name.toLowerCase();
-    const nameIndex = preferredNames.findIndex((name) => lowerName.includes(name));
+    const compactName = voice.name.toLowerCase().replace(/[\s_-]+/g, '');
+    const nameIndex = preferredNames.findIndex((name) =>
+      compactName.includes(name.replace(/[\s_-]+/g, '')),
+    );
     if (nameIndex >= 0) score += 30 - nameIndex;
 
     if (!best || score > best.score) best = { voice, score };

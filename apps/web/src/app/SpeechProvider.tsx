@@ -143,7 +143,8 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     refreshVoices();
     if (!supported) return;
-    const synth = window.speechSynthesis;
+    const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined;
+    if (!synth) return;
     synth.addEventListener?.('voiceschanged', refreshVoices);
     const timers = [300, 900, 1800, 3200].map((delay) => window.setTimeout(refreshVoices, delay));
     return () => {
@@ -206,11 +207,30 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
         setCharIndex((previous) => (previous === index ? previous : index));
       };
 
-      intervalRef.current = window.setInterval(tick, 80);
-      watchdogRef.current = window.setTimeout(
-        () => finishCurrent(generation, token),
-        estimateSpeechMs(text, rate) + 5000,
-      );
+      const armWatchdog = (ms: number) => {
+        if (watchdogRef.current !== null) window.clearTimeout(watchdogRef.current);
+        watchdogRef.current = window.setTimeout(() => {
+          if (generation !== generationRef.current || token !== segmentTokenRef.current) return;
+          handleRef.current?.cancel();
+          finishCurrent(generation, token);
+        }, ms);
+      };
+
+      const startHighlightLoop = () => {
+        if (intervalRef.current !== null) window.clearInterval(intervalRef.current);
+        anchorRef.current = performance.now();
+        intervalRef.current = window.setInterval(tick, 80);
+        tick();
+      };
+
+      const isCloud = engine.id === 'cloud-tts';
+      if (isCloud) {
+        // 云端 TTS 合成可能需要等待网络返回，先挂较长启动兜底，真正开播时再重设逐字高亮与播完兜底。
+        armWatchdog(50_000);
+      } else {
+        intervalRef.current = window.setInterval(tick, 80);
+        armWatchdog(estimateSpeechMs(text, rate) + 5000);
+      }
 
       handleRef.current = engine.speak({
         text,
@@ -220,8 +240,8 @@ export function SpeechProvider({ children }: { children: ReactNode }) {
           if (generation !== generationRef.current || token !== segmentTokenRef.current) return;
           startedRef.current = true;
           setHasStarted(true);
-          anchorRef.current = performance.now();
-          tick();
+          startHighlightLoop();
+          armWatchdog(estimateSpeechMs(text, rate) + 5000);
         },
         onBoundary: (index) => {
           if (generation !== generationRef.current || token !== segmentTokenRef.current) return;
@@ -377,7 +397,7 @@ function humanizeSpeechError(reason: string): string {
   if (/network/i.test(reason)) {
     return '声音需要联网，但这次没连上。再点一下试试。';
   }
-  if (/云端|密钥|额度|模型|音色|网址/.test(reason)) {
+  if (/云端|千问|密钥|额度|模型|音色|网址/.test(reason)) {
     return reason;
   }
   return '这次没念出来。再点一下「再念一遍」。';
