@@ -288,11 +288,12 @@ export class LocalLexicon {
     const entry = this.entries.get(text);
     if (entry?.pinyin) return entry.pinyin;
 
-    const fromCards = Array.from(text)
-      .map((char) => this.charPinyin.get(char) ?? null)
-      .filter((value): value is string => Boolean(value));
-    if (fromCards.length > 0 && fromCards.length === Array.from(text).length) {
-      return sanitizePinyin(fromCards.join(' '));
+    // 多音字读音依赖词组上下文（如“银行 yín háng”与“步行 bù xíng”）；
+    // 只有单字才回退字卡单字拼音，多字词直接交由 pinyin-pro 按词注音。
+    const chars = Array.from(text);
+    if (chars.length === 1) {
+      const single = this.charPinyin.get(chars[0]!);
+      if (single) return sanitizePinyin(single);
     }
 
     return pinyinOf(text);
