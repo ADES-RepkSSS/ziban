@@ -40,6 +40,12 @@ import {
   type ScreenEngine,
   type ScreenStartResult,
 } from './types.js';
+import {
+  isVisionReadyPacket,
+  parseVisionReady,
+  type VisionLine,
+  type VisionReadyState,
+} from './vision-protocol.js';
 
 const execFileAsync = promisify(execFile);
 const VISION_BINARY_NAME = 'ziban-vision-ocr';
@@ -60,18 +66,6 @@ interface PendingRequest {
   timer: NodeJS.Timeout;
 }
 
-interface VisionLine {
-  id?: string;
-  ready?: boolean;
-  ok?: boolean;
-  error?: string;
-  engine?: string;
-  width?: number;
-  height?: number;
-  ocrMs?: number;
-  lines?: RawOcrLine[];
-}
-
 export class MacOcrHost {
   private readonly options: MacScreenOptions;
   private child: ChildProcessWithoutNullStreams | null = null;
@@ -79,15 +73,19 @@ export class MacOcrHost {
   private pending = new Map<string, PendingRequest>();
   private nextId = 1;
   private binaryPath: string | null = null;
-  private ready: { ok: boolean; message: string | null } | null = null;
+  private ready: VisionReadyState | null = null;
   private readyWaiter: {
-    resolve: (value: { ok: boolean; message: string | null }) => void;
+    resolve: (value: VisionReadyState) => void;
     reject: (error: Error) => void;
     timer: NodeJS.Timeout;
   } | null = null;
 
   constructor(options: MacScreenOptions) {
     this.options = options;
+  }
+
+  get isReady(): boolean {
+    return Boolean(this.child && this.ready?.ok);
   }
 
   private log(message: string): void {
@@ -177,8 +175,11 @@ export class MacOcrHost {
     return output;
   }
 
-  async start(): Promise<{ ok: boolean; message: string | null }> {
-    if (this.child && this.ready) return this.ready;
+  async start(): Promise<VisionReadyState> {
+    if (this.child) {
+      if (this.ready) return this.ready;
+      return this.waitForReady();
+    }
     const binary = await this.ensureBinary();
 
     const child = spawn(binary, [], { stdio: ['pipe', 'pipe', 'pipe'] });
@@ -236,11 +237,8 @@ export class MacOcrHost {
       return;
     }
 
-    if (parsed.ready) {
-      this.settleReady({
-        ok: parsed.ok !== false,
-        message: parsed.ok === false ? (parsed.error ?? 'Mac 认字工具不可用') : null,
-      });
+    if (isVisionReadyPacket(parsed)) {
+      this.settleReady(parseVisionReady(parsed));
       return;
     }
 
@@ -452,6 +450,14 @@ export class MacScreenEngine implements ScreenEngine {
         'SCREEN_PERMISSION_NOT_DETERMINED',
         '先点“允许看屏幕”，系统会问一次。',
       );
+    }
+
+    if (!this.host.isReady) {
+      const started = await this.host.start();
+      this.readyMessage = started.message;
+      if (!started.ok) {
+        throw new ScreenError('OCR_NOT_READY', started.message ?? 'Mac 认字工具还没准备好');
+      }
     }
 
     const cursor = screen.getCursorScreenPoint();
