@@ -79,7 +79,10 @@ function normalizeEndpoint(endpoint: string): string {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') {
     throw new LlmError('BAD_ENDPOINT', '电脑讲解的网址要以 https 开头。');
   }
-  if (url.protocol === 'http:' && !['127.0.0.1', 'localhost', '::1'].includes(url.hostname)) {
+  if (
+    url.protocol === 'http:' &&
+    !['127.0.0.1', 'localhost', '::1', '[::1]'].includes(url.hostname)
+  ) {
     throw new LlmError('BAD_ENDPOINT', '只有本机模型可以用 http，其他要用 https。');
   }
   if (trimmed.endsWith('/chat/completions')) return trimmed;
@@ -188,6 +191,8 @@ export class LlmClient {
           method: 'POST',
           headers: this.headers(),
           body: JSON.stringify(body),
+          // 不跟随重定向，避免把 Bearer 密钥带到另一个地址。
+          redirect: 'error',
           signal,
         });
       } catch (error) {
