@@ -1,4 +1,4 @@
-﻿@media (max-width: 1080px) {
+@media (max-width: 1080px) {
   .home-hero__main {
     padding: 26px 28px;
     gap: 16px;
@@ -186,6 +186,11 @@
   }
 
   .card-image--study {
+    width: min(100%, 38vh, 360px);
+    margin: 0 auto;
+  }
+
+  .stroke-media-wrap {
     width: min(100%, 38vh, 360px);
     margin: 0 auto;
   }
@@ -620,6 +625,20 @@
 
   .card-image--study {
     width: min(100%, 32vh, 300px);
+  }
+
+  /* 手机上笔顺字形尽量占满宽度，保持 1:1；不把高度上限卡在 32vh。 */
+  .stroke-media-wrap {
+    width: min(100%, 94vw, 440px);
+    margin: 0 auto;
+  }
+
+  .stroke-media__stage {
+    inset: 4px;
+  }
+
+  .stroke-media__caption {
+    font-size: 16px;
   }
 
   .word-text,

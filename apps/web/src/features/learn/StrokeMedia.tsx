@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import type HanziWriter from 'hanzi-writer';
-import { Icon } from '../../components/Icon';
 import { loadStrokeData } from './strokeData';
 
 const WRITER_SIZE = 400;
@@ -30,7 +29,6 @@ export function StrokeMedia({ char }: StrokeMediaProps) {
   const runRef = useRef(0);
   const [phase, setPhase] = useState<'loading' | 'ready' | 'error'>('loading');
   const [countText, setCountText] = useState('');
-  const [hint, setHint] = useState('点一下，看一笔');
 
   useEffect(() => {
     const container = containerRef.current;
@@ -46,7 +44,6 @@ export function StrokeMedia({ char }: StrokeMediaProps) {
     container.innerHTML = '';
     setPhase('loading');
     setCountText('');
-    setHint('点一下，看一笔');
 
     // HanziWriter 生成的 svg 没有 viewBox，CSS 缩小宽度时会被裁切/偏移。
     // 补上 viewBox 后按实际区域等比缩放；setCharacter 重建 svg 时也要补。
@@ -71,7 +68,7 @@ export function StrokeMedia({ char }: StrokeMediaProps) {
         const writer = HanziWriterClass.create(container, char, {
           width: WRITER_SIZE,
           height: WRITER_SIZE,
-          padding: 18,
+          padding: 8,
           showOutline: true,
           showCharacter: false,
           strokeColor: '#26313D',
@@ -128,7 +125,6 @@ export function StrokeMedia({ char }: StrokeMediaProps) {
         shownRef.current = 1;
         const total = totalRef.current;
         setCountText(total > 1 ? `第 1 笔 / 共 ${total} 笔` : `共 ${total} 笔`);
-        setHint(total > 1 ? '点一下，看下一笔' : '点一下，重新看');
       } catch {
         if (runId === runRef.current) setPhase('error');
       } finally {
@@ -149,7 +145,6 @@ export function StrokeMedia({ char }: StrokeMediaProps) {
         const total = totalRef.current;
         if (shownRef.current >= total) {
           setCountText(`共 ${total} 笔`);
-          setHint('点一下，重新看');
         } else {
           setCountText(`第 ${shownRef.current} 笔 / 共 ${total} 笔`);
         }
@@ -182,35 +177,31 @@ export function StrokeMedia({ char }: StrokeMediaProps) {
   };
 
   return (
-    <button
-      type="button"
-      className="card-image card-image--study card-image--button stroke-media"
-      onClick={handleAreaClick}
-      disabled={phase !== 'ready'}
-      aria-label={`看「${char}」的笔顺。${countText}。${hint}`}
-    >
-      <span ref={containerRef} className="stroke-media__stage" aria-hidden="true" />
-      {phase === 'loading' ? (
-        <span className="stroke-media__message" role="status">
-          笔顺正在拿来…
-        </span>
-      ) : null}
-      {phase === 'error' ? (
-        <span className="stroke-media__message" role="alert">
-          这个字的笔顺暂时看不了
-        </span>
-      ) : null}
+    <div className="stroke-media-wrap">
+      <button
+        type="button"
+        className="card-image card-image--study card-image--button stroke-media"
+        onClick={handleAreaClick}
+        disabled={phase !== 'ready'}
+        aria-label={`看「${char}」的笔顺。${countText}。点一下，一笔一笔看。`}
+      >
+        <span ref={containerRef} className="stroke-media__stage" aria-hidden="true" />
+        {phase === 'loading' ? (
+          <span className="stroke-media__message" role="status">
+            笔顺正在拿来…
+          </span>
+        ) : null}
+        {phase === 'error' ? (
+          <span className="stroke-media__message" role="alert">
+            这个字的笔顺暂时看不了
+          </span>
+        ) : null}
+      </button>
       {phase === 'ready' ? (
-        <>
-          <span className="stroke-media__count" aria-hidden="true">
-            {countText}
-          </span>
-          <span className="card-image__hint" aria-hidden="true">
-            <Icon name="play" size={22} />
-            <span>{hint}</span>
-          </span>
-        </>
+        <span className="stroke-media__caption" aria-live="polite">
+          {countText}
+        </span>
       ) : null}
-    </button>
+    </div>
   );
 }
